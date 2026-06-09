@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10x founders | Exclusive Network</title>
+    <meta name="description" content="An exclusive ecosystem for Mumbai's most relentless builders. Access is earned, not bought.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-container">
+        <!-- We reference the AI generated background image here. The absolute path points to the artifact. -->
+        <div class="bg-image" style="background-image: url('10x_bg.png');"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <main class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-10x">10x</span>
+                <span class="logo-founders">FOUNDERS</span>
+            </div>
+            <div class="location">MUMBAI, IN</div>
+        </nav>
+
+        <section class="hero">
+            <h1 class="title">Access is earned,<br>not bought.</h1>
+            <p class="subtitle">An invite-only ecosystem for Mumbai's most relentless builders. No spectators. Just founders scaling to 10x.</p>
+            
+            <div class="cta-container">
+                <button class="cta-button" onclick="document.getElementById('waitlist-modal').classList.add('active')">
+                    Apply for Waitlist
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+                <p class="status-text">Currently reviewing 500+ applications. Acceptance rate: < 4%.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Glassmorphism Modal for Waitlist Form -->
+    <div id="waitlist-modal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="document.getElementById('waitlist-modal').classList.remove('active')">&times;</button>
+            <h2>Join the Ecosystem</h2>
+            <p>Tell us what you're building.</p>
+            <form id="waitlist-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="startup">Startup Name</label>
+                    <input type="text" id="startup" required placeholder="Acme Corp">
+                </div>
+                <div class="input-group">
+                    <label for="linkedin">LinkedIn / Instagram URL</label>
+                    <input type="url" id="linkedin" required placeholder="https://linkedin.com/in/...">
+                </div>
+                <div class="input-group">
+                    <label for="mrr">Current MRR / Stage (Optional)</label>
+                    <input type="text" id="mrr" placeholder="Pre-seed, $10k MRR, etc.">
+                </div>
+                <div class="input-group">
+                    <label style="color: #fff;">Invite Code <span style="color: #666; text-transform: none; font-size: 0.75rem;">(Skips the Waitlist)</span></label>
+                    <input type="text" id="invite-code" placeholder="Enter VIP code if you have one" style="border-color: rgba(255,255,255,0.2);">
+                </div>
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simple form handling to simulate submission
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.submit-btn');
+            btn.innerHTML = 'Application Received.';
+            btn.style.background = '#333';
+            btn.style.color = '#fff';
+            setTimeout(() => {
+                document.getElementById('waitlist-modal').classList.remove('active');
+                btn.innerHTML = 'Submit Application';
+                btn.style.background = '#fff';
+                btn.style.color = '#000';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
