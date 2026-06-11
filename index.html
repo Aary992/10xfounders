@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="site-bg" aria-hidden="true">
@@ -22,27 +22,232 @@
             <img src="assets/horizontal-logo.png" alt="10x founders">
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
+            <div class="nav-live-pulse">
+                <span class="pulse-dot"></span>
+                <span class="pulse-label">Waitlist Open</span>
+            </div>
+            <button class="sound-toggle" id="sound-toggle" aria-label="Toggle ambient sound">
+                <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
             <a href="#apply">Apply</a>
         </nav>
     </header>
 
     <main id="top">
+        <!-- HERO -->
         <section class="hero section-shell">
-            <div class="hero-copy">
-                <p class="eyebrow">Mumbai, India · Private founder circle</p>
-                <h1>Access is earned. Not bought.</h1>
+            <div class="hero-copy reveal">
+                <p class="eyebrow">Mumbai, India · Invite-Only · IFYKYK</p>
+                <h1>Access is earned.<br>Not bought.</h1>
                 <p class="hero-subtitle">A curated ecosystem for young founders building with intensity, discretion, and momentum. No crowded mixers. No pitch theatre. Just the right room.</p>
                 <div class="hero-actions">
                     <a class="primary-btn" href="#apply">Request Access</a>
                 </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-num" data-target="547">0</span>
+                        <span class="stat-label">Applications</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-num static">&lt;4%</span>
+                        <span class="stat-label">Acceptance Rate</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-num static">₹0</span>
+                        <span class="stat-label">To Apply</span>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- SOCIAL PROOF TICKER -->
+        <div class="ticker-bar">
+            <div class="ticker-track">
+                <span>New application from South Mumbai · </span>
+                <span>Waitlist position #312 claimed · </span>
+                <span>3 members accepted this week · </span>
+                <span>Next 8-seat dinner: seats full · </span>
+                <span>Application from Powai reviewed · </span>
+                <span>IFYKYK · </span>
+                <span>Seaface Sprint #14 confirmed · </span>
+                <span>New application from South Mumbai · </span>
+                <span>Waitlist position #312 claimed · </span>
+                <span>3 members accepted this week · </span>
+                <span>Next 8-seat dinner: seats full · </span>
+                <span>Application from Powai reviewed · </span>
+                <span>IFYKYK · </span>
+                <span>Seaface Sprint #14 confirmed · </span>
+            </div>
+        </div>
+
+        <!-- CORE VALUES -->
+        <section class="values section-shell">
+            <p class="section-kicker reveal">Core Alignment</p>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <div class="value-image-wrapper">
+                        <img src="assets/value_intensity.png" alt="Intensity">
+                    </div>
+                    <div class="value-content">
+                        <h3>Intensity</h3>
+                        <p>We run at dawn and build till midnight. Sweat equity bonds the room harder than any business card ever could.</p>
+                    </div>
+                </div>
+                <div class="value-card reveal">
+                    <div class="value-image-wrapper">
+                        <img src="assets/value_discretion.png" alt="Discretion">
+                    </div>
+                    <div class="value-content">
+                        <h3>Discretion</h3>
+                        <p>Chatham House rules. What happens in the room stays in the room. Trust is the price of entry.</p>
+                    </div>
+                </div>
+                <div class="value-card reveal">
+                    <div class="value-image-wrapper">
+                        <img src="assets/value_momentum.png" alt="Momentum">
+                    </div>
+                    <div class="value-content">
+                        <h3>Momentum</h3>
+                        <p>We don't match cards, we match velocity. An ecosystem of outliers moving at 10x speed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE THESIS -->
+        <section class="manifesto section-shell">
+            <div class="manifesto-content reveal">
+                <p class="section-kicker">The Thesis</p>
+                <h2>We are tired of the noise.</h2>
+                <p class="manifesto-text">
+                    Mumbai runs on relentless ambition, but lacks a sanctuary. A place where builders don't have to explain their drive, pitch their decks, or exchange meaningless business cards. 10x founders is an alignment of outliers. A private backchannel for those building the future.
+                </p>
+            </div>
+        </section>
+
+        <!-- CLASSIFIED: INSIDE THE ROOM -->
+        <section class="classified section-shell">
+            <div class="classified-header reveal">
+                <p class="section-kicker">Classified</p>
+                <h2>Inside the room.</h2>
+                <p class="classified-subtitle">Recent activity from the ecosystem. Details redacted.</p>
+            </div>
+            <div class="classified-grid">
+                <div class="classified-card reveal">
+                    <div class="classified-image">
+                        <img src="assets/redacted_event.png" alt="">
+                        <div class="classified-stamp">MEMBERS ONLY</div>
+                    </div>
+                    <div class="classified-info">
+                        <span class="classified-date">May 2026</span>
+                        <h4>Rooftop Strategy Session</h4>
+                        <p class="redacted-line"><span class="redact-block">18 elite</span> founders, <span class="redact-block">₹150Cr+</span> combined MRR in the room.</p>
+                        <p class="redacted-line">Location: <span class="redact-block">Colaba Rooftop</span>, South Mumbai (IFYKYK)</p>
+                    </div>
+                </div>
+                <div class="classified-card reveal">
+                    <div class="classified-image">
+                        <img src="assets/value_discretion.png" alt="">
+                        <div class="classified-stamp">INVITE ONLY</div>
+                    </div>
+                    <div class="classified-info">
+                        <span class="classified-date">Apr 2026</span>
+                        <h4>8-Seat Dinner: D2C Founders</h4>
+                        <p class="redacted-line">Attendees: <span class="redact-block">Zepto Co-founder</span>, <span class="redact-block">InMobi Founder</span>, and 6 others.</p>
+                        <p class="redacted-line">Outcome: <span class="redact-block">12 warm</span> intros, <span class="redact-block">2 term</span> sheets discussed.</p>
+                    </div>
+                </div>
+                <div class="classified-card reveal">
+                    <div class="classified-image">
+                        <img src="assets/value_intensity.png" alt="">
+                        <div class="classified-stamp">CLOSED EVENT</div>
+                    </div>
+                    <div class="classified-info">
+                        <span class="classified-date">Mar 2026</span>
+                        <h4>Dawn Run #11 · Marine Drive</h4>
+                        <p class="redacted-line"><span class="redact-block">14 founders</span> ran. Post-run session at <span class="redact-block">Subko Cafe</span>.</p>
+                        <p class="redacted-line"><span class="redact-block">3 partnerships</span> formed before 8 AM (IFYKYK).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RITUALS -->
+        <section class="rituals section-shell">
+            <p class="section-kicker reveal">Rituals</p>
+            <div class="rituals-list">
+                <div class="ritual-item reveal">
+                    <span class="ritual-num">01</span>
+                    <div class="ritual-info">
+                        <h3>Seaface Sprints</h3>
+                        <p>Weekly sunrise runs along Marine Drive, Juhu, and Worli Sea Face. You can't pitch when your heart rate is at 150. Sweat equity bonds the room harder than business cards.</p>
+                    </div>
+                </div>
+                <div class="ritual-item reveal">
+                    <span class="ritual-num">02</span>
+                    <div class="ritual-info">
+                        <h3>8-Seat Dinners</h3>
+                        <p>Confidential, closed-door dinners under strict Chatham House rules. Curated by stage or sector. We bring the bottlenecks, the room brings the answers.</p>
+                    </div>
+                </div>
+                <div class="ritual-item reveal">
+                    <span class="ritual-num">03</span>
+                    <div class="ritual-info">
+                        <h3>Filter Coffee Briefings</h3>
+                        <p>Unstructured, high-signal Saturday morning coffee talks at select roasteries in Bandra and Colaba. No agendas, no presentations—just raw, unvetted peer updates.</p>
+                    </div>
+                </div>
+                <div class="ritual-item reveal">
+                    <span class="ritual-num">04</span>
+                    <div class="ritual-info">
+                        <h3>The Node (Offline & Async)</h3>
+                        <p>Monthly cross-town mixers paired with private online nodes. Connect with Bombay's tech ecosystem asynchronously or in-person with zero friction.</p>
+                    </div>
+                </div>
+                <div class="ritual-item reveal">
+                    <span class="ritual-num">05</span>
+                    <div class="ritual-info">
+                        <h3>The Backchannel</h3>
+                        <p>A hyper-vetted, always-on private group. Deal flow, hiring leads, fundraising intros, and raw founder advice—before it hits the public internet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMBER PASS -->
+        <section class="membership-token section-shell">
+            <div class="token-container reveal">
+                <div class="token-image">
+                    <img src="assets/member-card.png" alt="10x founders member pass">
+                </div>
+                <div class="token-copy">
+                    <p class="section-kicker">The Access</p>
+                    <h2>Member Pass.</h2>
+                    <p>Accepted members receive a custom, serialized membership pass. It acts as your credential to all rituals, partner workspaces, and member-only events across the city.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPLICATION FORM -->
         <section id="apply" class="application section-shell">
-            <form id="waitlist-form" class="application-form" data-endpoint="">
+            <form id="waitlist-form" class="application-form reveal" data-endpoint="">
+                <!-- CAPACITY METER -->
+                <div class="capacity-meter">
+                    <div class="capacity-info">
+                        <span class="capacity-title">Cohort 1 Capacity</span>
+                        <span class="capacity-val">89% Full</span>
+                    </div>
+                    <div class="capacity-track">
+                        <div class="capacity-bar" style="width: 89%"></div>
+                    </div>
+                </div>
+
                 <div class="form-header">
                     <p class="section-kicker">Apply</p>
-                    <p>Applications are reviewed manually. Strong referrals help, but they do not replace fit.</p>
+                    <p>Applications are reviewed manually. Having a valid member referral name or serialized access code significantly increases your chance of admission.</p>
                 </div>
                 <div class="form-grid">
                     <label>
@@ -74,8 +279,8 @@
                         <input name="stage" type="text" placeholder="Idea, MVP, revenue, funded...">
                     </label>
                     <label class="glow-field">
-                        <span>Referral name</span>
-                        <input name="referral" type="text" placeholder="Who pointed you here?">
+                        <span>Referral name or code</span>
+                        <input name="referral" type="text" placeholder="Increases acceptance rate (IFYKYK)">
                     </label>
                     <label class="wide">
                         <span>Why should you be in the room?</span>
@@ -83,12 +288,288 @@
                     </label>
                 </div>
                 <button class="submit-btn" type="submit">Submit Application</button>
-                <p id="form-status" class="form-status" role="status" aria-live="polite">Backend endpoint not connected yet. Form data will be validated locally until Google Sheets or Supabase credentials are added.</p>
+                <p id="form-status" class="form-status" role="status" aria-live="polite">Your application is confidential. We respond within 72 hours.</p>
             </form>
         </section>
+
+        <!-- CRYPTIC FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-inner section-shell">
+                <div class="footer-logo">
+                    <img src="assets/horizontal-logo.png" alt="10x founders">
+                </div>
+                <p class="footer-line">If you know, you know.</p>
+                <div class="footer-meta">
+                    <span>Mumbai, India</span>
+                    <span>·</span>
+                    <span>Invite-Only</span>
+                    <span>·</span>
+                    <span>Est. 2026</span>
+                </div>
+            </div>
+        </footer>
     </main>
 
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- GHOST TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- HIDDEN ACCESS TERMINAL -->
+    <div id="terminal-overlay" class="terminal-overlay" style="display: none;">
+        <div class="terminal-container">
+            <div class="terminal-scanline"></div>
+            <div class="terminal-header">
+                <span class="terminal-title">10X FOUNDERS // SECURE ACCESS TERMINAL v1.0.6</span>
+                <button class="terminal-close" id="terminal-close" aria-label="Close terminal">×</button>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+                <div class="terminal-line system-line">SYSTEM ONLINE. INITIALIZING SECURE LINK...</div>
+                <div class="terminal-line system-line">WARNING: AUTHORIZED PERSONNEL ONLY. ALL CONNECTIONS LOGGED.</div>
+                <div class="terminal-line system-line">MUMBAI NODE // ENCRYPTED VIA CHATHAM MODULE.</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line">ENTER ACCESS BYPASS CODE:</div>
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">&gt;</span>
+                    <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" maxlength="30">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // --- Scroll Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Custom Cursor ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+
+        if (window.matchMedia('(min-width: 901px)').matches) {
+            let mouseX = 0, mouseY = 0;
+            let outlineX = 0, outlineY = 0;
+            let isMoving = false;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                if (!isMoving) {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                    isMoving = true;
+                }
+
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
+            });
+
+            function animateOutline() {
+                const lerpFactor = 0.15;
+                outlineX += (mouseX - outlineX) * lerpFactor;
+                outlineY += (mouseY - outlineY) * lerpFactor;
+
+                cursorOutline.style.left = `${outlineX}px`;
+                cursorOutline.style.top = `${outlineY}px`;
+
+                requestAnimationFrame(animateOutline);
+            }
+            requestAnimationFrame(animateOutline);
+
+            document.addEventListener('mouseleave', () => {
+                cursorDot.style.opacity = '0';
+                cursorOutline.style.opacity = '0';
+                isMoving = false;
+            });
+
+            document.addEventListener('mouseenter', () => {
+                cursorDot.style.opacity = '1';
+                cursorOutline.style.opacity = '1';
+                isMoving = true;
+            });
+
+            // Hover states mapping
+            const updateInteractiveHovers = () => {
+                const interactives = document.querySelectorAll('a, button, input, textarea, select, .submit-btn, .brand img, .sound-toggle');
+                interactives.forEach(el => {
+                    if (el.dataset.cursorBound) return;
+                    el.dataset.cursorBound = 'true';
+                    el.addEventListener('mouseenter', () => {
+                        cursorDot.classList.add('hovering-interactive');
+                        cursorOutline.classList.add('hovering-interactive');
+                        if (window.playHoverClick) window.playHoverClick();
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursorDot.classList.remove('hovering-interactive');
+                        cursorOutline.classList.remove('hovering-interactive');
+                    });
+                });
+
+                const redactBlocks = document.querySelectorAll('.redact-block');
+                redactBlocks.forEach(el => {
+                    if (el.dataset.cursorBound) return;
+                    el.dataset.cursorBound = 'true';
+                    el.addEventListener('mouseenter', () => {
+                        cursorDot.classList.add('hovering-redact');
+                        cursorOutline.classList.add('hovering-redact');
+                        if (window.playHoverClick) window.playHoverClick();
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursorDot.classList.remove('hovering-redact');
+                        cursorOutline.classList.remove('hovering-redact');
+                    });
+                });
+            };
+
+            updateInteractiveHovers();
+            window.updateInteractiveHovers = updateInteractiveHovers;
+        } else {
+            cursorDot.style.display = 'none';
+            cursorOutline.style.display = 'none';
+        }
+
+        // --- Decryption Typography Animation ---
+        function decryptText(element, delayStart = 300) {
+            const originalHtml = element.innerHTML;
+            const tokens = [];
+            let i = 0;
+            while (i < originalHtml.length) {
+                if (originalHtml[i] === '<') {
+                    let tag = '';
+                    while (i < originalHtml.length && originalHtml[i] !== '>') {
+                        tag += originalHtml[i];
+                        i++;
+                    }
+                    if (i < originalHtml.length) {
+                        tag += '>';
+                        i++;
+                    }
+                    tokens.push({ type: 'tag', content: tag });
+                } else {
+                    let text = '';
+                    while (i < originalHtml.length && originalHtml[i] !== '<') {
+                        text += originalHtml[i];
+                        i++;
+                    }
+                    tokens.push({ type: 'text', content: text });
+                }
+            }
+
+            const glyphs = '$&█_X?#01[]|@%*+=';
+            let totalTextLength = 0;
+            tokens.forEach(token => {
+                if (token.type === 'text') {
+                    totalTextLength += token.content.length;
+                }
+            });
+
+            const chars = [];
+            tokens.forEach((token, tokenIdx) => {
+                if (token.type === 'text') {
+                    for (let cIdx = 0; cIdx < token.content.length; cIdx++) {
+                        chars.push({
+                            tokenIdx: tokenIdx,
+                            charIdx: cIdx,
+                            originalChar: token.content[cIdx],
+                            revealed: false,
+                            cyclesRemaining: Math.floor(Math.random() * 8) + 4
+                        });
+                    }
+                }
+            });
+
+            const updateDisplay = () => {
+                let html = '';
+                tokens.forEach((token, tokenIdx) => {
+                    if (token.type === 'tag') {
+                        html += token.content;
+                    } else {
+                        let text = '';
+                        for (let cIdx = 0; cIdx < token.content.length; cIdx++) {
+                            const charObj = chars.find(c => c.tokenIdx === tokenIdx && c.charIdx === cIdx);
+                            if (charObj) {
+                                if (charObj.revealed || charObj.originalChar === ' ' || charObj.originalChar === '.' || charObj.originalChar === ',') {
+                                    text += charObj.originalChar;
+                                } else {
+                                    text += glyphs[Math.floor(Math.random() * glyphs.length)];
+                                }
+                            } else {
+                                text += token.content[cIdx];
+                            }
+                        }
+                        html += text;
+                    }
+                });
+                element.innerHTML = html;
+            };
+
+            setTimeout(() => {
+                let activeCharIndex = 0;
+                const interval = setInterval(() => {
+                    let allDone = true;
+
+                    chars.forEach((charObj, index) => {
+                        const canDecrypt = index <= activeCharIndex;
+                        if (!charObj.revealed) {
+                            allDone = false;
+                            if (canDecrypt) {
+                                if (charObj.cyclesRemaining > 0) {
+                                    charObj.cyclesRemaining--;
+                                } else {
+                                    charObj.revealed = true;
+                                }
+                            }
+                        }
+                    });
+
+                    updateDisplay();
+                    activeCharIndex += 0.9;
+
+                    if (allDone) {
+                        clearInterval(interval);
+                        element.innerHTML = originalHtml;
+                    }
+                }, 30);
+            }, delayStart);
+        }
+
+        const heroH1 = document.querySelector('.hero-copy h1');
+        if (heroH1) {
+            decryptText(heroH1, 300);
+        }
+
+        // --- Animated Counter ---
+        document.querySelectorAll('.stat-num[data-target]').forEach(counter => {
+            const target = +counter.dataset.target;
+            const duration = 2000;
+            const start = performance.now();
+            const update = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(eased * target).toLocaleString();
+                if (progress < 1) requestAnimationFrame(update);
+                else counter.textContent = target.toLocaleString() + '+';
+            };
+            const counterObserver = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    requestAnimationFrame(update);
+                    counterObserver.unobserve(entry.target);
+                }
+            }, { threshold: 0.5 });
+            counterObserver.observe(counter);
+        });
+
+        // --- Form Submission ---
         const form = document.getElementById('waitlist-form');
         const status = document.getElementById('form-status');
 
@@ -130,6 +611,461 @@
                 button.textContent = 'Submit Application';
             }
         });
+
+        // --- Web Audio Synthesizer ---
+        let audioCtx = null;
+        let ambientHumOsc1 = null;
+        let ambientHumOsc2 = null;
+        let ambientGain = null;
+        let soundEnabled = false;
+
+        const soundToggle = document.getElementById('sound-toggle');
+        const iconOff = soundToggle.querySelector('.sound-icon-off');
+        const iconOn = soundToggle.querySelector('.sound-icon-on');
+
+        function initAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            ambientGain = audioCtx.createGain();
+            ambientGain.gain.setValueAtTime(0, audioCtx.currentTime);
+            
+            const lowpass = audioCtx.createBiquadFilter();
+            lowpass.type = 'lowpass';
+            lowpass.frequency.setValueAtTime(80, audioCtx.currentTime);
+            
+            ambientHumOsc1 = audioCtx.createOscillator();
+            ambientHumOsc1.type = 'sine';
+            ambientHumOsc1.frequency.setValueAtTime(55, audioCtx.currentTime);
+            
+            ambientHumOsc2 = audioCtx.createOscillator();
+            ambientHumOsc2.type = 'sine';
+            ambientHumOsc2.frequency.setValueAtTime(110, audioCtx.currentTime);
+            const hum2Gain = audioCtx.createGain();
+            hum2Gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+            
+            const lfo = audioCtx.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(0.1, audioCtx.currentTime);
+            
+            const lfoGain = audioCtx.createGain();
+            lfoGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            
+            lfo.connect(lfoGain);
+            lfoGain.connect(ambientHumOsc1.frequency);
+            lfoGain.connect(ambientHumOsc2.frequency);
+            
+            ambientHumOsc1.connect(ambientGain);
+            ambientHumOsc2.connect(hum2Gain);
+            hum2Gain.connect(ambientGain);
+            ambientGain.connect(lowpass);
+            lowpass.connect(audioCtx.destination);
+            
+            ambientHumOsc1.start();
+            ambientHumOsc2.start();
+            lfo.start();
+        }
+
+        function setSoundState(enabled) {
+            soundEnabled = enabled;
+            if (enabled) {
+                iconOff.style.display = 'none';
+                iconOn.style.display = 'block';
+                
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                ambientGain.gain.linearRampToValueAtTime(0.015, audioCtx.currentTime + 1.5);
+            } else {
+                iconOff.style.display = 'block';
+                iconOn.style.display = 'none';
+                
+                if (ambientGain) {
+                    ambientGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+                    setTimeout(() => {
+                        if (!soundEnabled && audioCtx) {
+                            audioCtx.suspend();
+                        }
+                    }, 600);
+                }
+            }
+        }
+
+        soundToggle.addEventListener('click', () => {
+            setSoundState(!soundEnabled);
+        });
+
+        window.playKeystrokeSound = () => {
+            if (!soundEnabled || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.02);
+            gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.02);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.03);
+        };
+
+        window.playTerminalOpenSound = () => {
+            if (!soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            for (let j = 0; j < 5; j++) {
+                const triggerTime = now + j * 0.05;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800 + Math.random() * 600, triggerTime);
+                gain.gain.setValueAtTime(0.015, triggerTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, triggerTime + 0.03);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(triggerTime);
+                osc.stop(triggerTime + 0.04);
+            }
+        };
+
+        window.playTerminalCloseSound = () => {
+            if (!soundEnabled || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(250, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.16);
+        };
+
+        window.playHoverClick = () => {
+            if (!soundEnabled || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1500, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.006, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.008);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.01);
+        };
+
+        window.playBypassSuccessSound = () => {
+            if (!soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 784.00, 1046.50];
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const startTime = now + idx * 0.08;
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, startTime);
+                gain.gain.setValueAtTime(0.03, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 0.25);
+            });
+        };
+
+        window.playErrorSound = () => {
+            if (!soundEnabled || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(130, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(90, audioCtx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.26);
+        };
+
+        // --- Hidden Access Terminal ---
+        const terminalOverlay = document.getElementById('terminal-overlay');
+        const terminalClose = document.getElementById('terminal-close');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalBody = document.getElementById('terminal-body');
+
+        let inputBuffer = '';
+        let terminalOpen = false;
+        let commandRetries = 0;
+
+        function openTerminal() {
+            if (terminalOpen) return;
+            terminalOpen = true;
+            terminalOverlay.style.display = 'flex';
+            terminalOverlay.offsetHeight; // force repaint
+            terminalOverlay.classList.add('active');
+            terminalInput.focus();
+            terminalInput.value = '';
+            
+            if (window.playTerminalOpenSound) {
+                window.playTerminalOpenSound();
+            }
+        }
+
+        function closeTerminal() {
+            if (!terminalOpen) return;
+            terminalOpen = false;
+            terminalOverlay.classList.remove('active');
+            setTimeout(() => {
+                if (!terminalOpen) {
+                    terminalOverlay.style.display = 'none';
+                }
+            }, 300);
+            
+            if (window.playTerminalCloseSound) {
+                window.playTerminalCloseSound();
+            }
+        }
+
+        terminalClose.addEventListener('click', closeTerminal);
+
+        document.addEventListener('keydown', (e) => {
+            const activeTag = document.activeElement ? document.activeElement.tagName : '';
+            const activeId = document.activeElement ? document.activeElement.id : '';
+
+            if (e.key === 'Escape' && terminalOpen) {
+                closeTerminal();
+                return;
+            }
+
+            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+                if (activeId !== 'terminal-input') {
+                    return;
+                }
+            }
+
+            if (e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+                inputBuffer += e.key.toLowerCase();
+                if (inputBuffer.length > 12) {
+                    inputBuffer = inputBuffer.substring(inputBuffer.length - 12);
+                }
+
+                if (inputBuffer.endsWith('ifykyk') || inputBuffer.endsWith('iykyk')) {
+                    inputBuffer = '';
+                    openTerminal();
+                }
+            }
+        });
+
+        terminalOverlay.addEventListener('click', (e) => {
+            if (e.target === terminalOverlay) {
+                closeTerminal();
+            }
+        });
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const rawVal = terminalInput.value;
+                const cmd = rawVal.trim().toUpperCase();
+                terminalInput.value = '';
+
+                if (!cmd) return;
+
+                printTerminalLine(`> ${rawVal}`);
+
+                if (window.playKeystrokeSound) {
+                    window.playKeystrokeSound();
+                }
+
+                setTimeout(() => {
+                    processCommand(cmd);
+                }, 100);
+            }
+        });
+
+        function printTerminalLine(text, isSystem = false) {
+            const line = document.createElement('div');
+            line.className = 'terminal-line' + (isSystem ? ' system-line' : '');
+            line.textContent = text;
+            
+            const inputLine = terminalBody.querySelector('.terminal-input-line');
+            terminalBody.insertBefore(line, inputLine);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        function processCommand(cmd) {
+            const bypassCodes = ['IFYKYK', 'IYKYK', 'BOMBAY', 'MUMBAI', 'RELENTLESS', 'INTENSITY'];
+            
+            if (bypassCodes.includes(cmd)) {
+                printTerminalLine('ACCESS VERIFIED.', true);
+                printTerminalLine('BYPASSING WAITLIST QUEUE PROTOCOLS...', true);
+                printTerminalLine('PRIORITY TOKEN GENERATED SUCCESSFULLY.', true);
+                printTerminalLine('SCROLLING TO FORM & INJECTING BYPASS CODE...', true);
+                
+                if (window.playBypassSuccessSound) {
+                    window.playBypassSuccessSound();
+                }
+
+                const refField = document.querySelector('input[name="referral"]');
+                if (refField) {
+                    refField.value = `PRIORITY_BYPASS_${cmd}_2026`;
+                    refField.parentElement.classList.add('glow-highlight');
+                    
+                    if (!document.getElementById('glow-highlight-style')) {
+                        const style = document.createElement('style');
+                        style.id = 'glow-highlight-style';
+                        style.textContent = `
+                            .glow-highlight input {
+                                border-color: var(--gold) !important;
+                                box-shadow: 0 0 15px rgba(214, 168, 91, 0.4) !important;
+                                background: rgba(214, 168, 91, 0.05) !important;
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+                }
+
+                setTimeout(() => {
+                    closeTerminal();
+                    const applySec = document.getElementById('apply');
+                    if (applySec) {
+                        applySec.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 2000);
+
+            } else if (cmd === 'EXIT' || cmd === 'CLOSE') {
+                closeTerminal();
+            } else if (cmd === 'HELP') {
+                printTerminalLine('AVAILABLE SYSTEM COMMANDS:', true);
+                printTerminalLine('  STATUS     Display circle waitlist statistics', true);
+                printTerminalLine('  HELP       Display system assistance directory', true);
+                printTerminalLine('  EXIT       Close secure connection link', true);
+                printTerminalLine('  [BYPASS]   Enter valid member referral token to bypass', true);
+            } else if (cmd === 'STATUS') {
+                printTerminalLine('SYSTEM STATUS: COHORT_1: 89% CAPACITY LIMIT.', true);
+                printTerminalLine('WAITLIST: 547 QUEUED CANDIDATES.', true);
+                printTerminalLine('SELECTION RATE: <4% CURATED ADMISSION.', true);
+            } else {
+                commandRetries++;
+                if (window.playErrorSound) {
+                    window.playErrorSound();
+                }
+
+                if (commandRetries >= 3) {
+                    printTerminalLine('ERROR: EXCESSIVE AUTHENTICATION FAILURES.', true);
+                    printTerminalLine('LINK SEVERED. TERMINATING SATELLITE CONNECTION...', true);
+                    terminalInput.disabled = true;
+                    
+                    setTimeout(() => {
+                        closeTerminal();
+                        terminalInput.disabled = false;
+                        commandRetries = 0;
+                    }, 2500);
+                } else {
+                    printTerminalLine(`ERROR: ACCESS BYPASS CODE INVALID. ATTEMPT LOGGED.`, true);
+                    printTerminalLine(`WARNING: RETRY LIMIT REACHED IN ${3 - commandRetries} MORE ATTEMPTS.`, true);
+                }
+            }
+        }
+
+        // --- Spotlight & Parallax ---
+        window.addEventListener('mousemove', (e) => {
+            const pctX = ((e.clientX / window.innerWidth) * 100).toFixed(2);
+            const pctY = ((e.clientY / window.innerHeight) * 100).toFixed(2);
+            document.body.style.setProperty('--mouse-x', `${pctX}%`);
+            document.body.style.setProperty('--mouse-y', `${pctY}%`);
+        });
+
+        let lastScrollY = window.scrollY;
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+            lastScrollY = window.scrollY;
+            if (!scrollTicking) {
+                window.requestAnimationFrame(() => {
+                    document.documentElement.style.setProperty('--scroll-y', `${lastScrollY}`);
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        });
+        document.documentElement.style.setProperty('--scroll-y', `${window.scrollY}`);
+
+        // --- Ghost Notifications (Live Toasts) ---
+        const toastContainer = document.getElementById('toast-container');
+        const toastMessages = [
+            "New application from Colaba.",
+            "Waitlist position #314 claimed.",
+            "A SaaS founder with ₹18Cr+ ARR just applied.",
+            "Referral code verified: priority applicant queued.",
+            "Next 8-seat dinner: 1 slot remaining.",
+            "A D2C founder from Powai was reviewed.",
+            "Seaface Sprints: 4 slots reserved for tomorrow sunrise.",
+            "Bypass token activated by a Fintech builder."
+        ];
+
+        function spawnToast() {
+            if (!toastContainer) return;
+            
+            const activeToasts = toastContainer.querySelectorAll('.toast');
+            if (activeToasts.length >= 3) {
+                activeToasts[0].classList.remove('active');
+                setTimeout(() => {
+                    activeToasts[0].remove();
+                }, 400);
+            }
+
+            const message = toastMessages[Math.floor(Math.random() * toastMessages.length)];
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-pulse"></div>
+                <div class="toast-message">${message}</div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            if (window.updateInteractiveHovers) {
+                window.updateInteractiveHovers();
+            }
+
+            toast.offsetHeight; // force reflow
+            toast.classList.add('active');
+
+            if (window.playHoverClick) {
+                window.playHoverClick();
+            }
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+                setTimeout(() => {
+                    toast.remove();
+                }, 400);
+            }, 5000);
+        }
+
+        setTimeout(spawnToast, 6000);
+
+        function scheduleNextToast() {
+            const delay = 12000 + Math.random() * 8000;
+            setTimeout(() => {
+                spawnToast();
+                scheduleNextToast();
+            }, delay);
+        }
+        scheduleNextToast();
+
+        // --- IFYKYK Console Easter Egg ---
+        console.log(
+            "%c10x founders %c\nIf you know, you know.\n\n%cLooking for a backchannel? Keep building.",
+            "font-family: 'Playfair Display', serif; font-size: 24px; color: #d6a85b; font-weight: bold;",
+            "font-family: monospace; font-size: 14px; color: #a9a19a; font-style: italic;",
+            "font-family: monospace; font-size: 11px; color: rgba(214, 168, 91, 0.5);"
+        );
     </script>
 </body>
 </html>
