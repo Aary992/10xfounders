@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "submittedAt": { "type": "string" },
+    "name": { "type": "string" },
+    "email": { "type": "string" },
+    "phone": { "type": "string" },
+    "startup": { "type": "string" },
+    "industry": { "type": "string" },
+    "social": { "type": "string" },
+    "stage": { "type": "string" },
+    "referral": { "type": "string" },
+    "why": { "type": "string" }
+  }
+}

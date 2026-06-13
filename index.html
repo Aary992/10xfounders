@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="form-fields.js"></script>
+    <script src="config.js"></script>
 </head>
 <body>
     <div class="site-bg" aria-hidden="true">
@@ -576,7 +578,8 @@
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
 
-            const endpoint = form.dataset.endpoint;
+            const supabaseUrl = (window.TENX_SUPABASE_URL || '').trim().replace(/\/$/, '');
+            const supabaseKey = (window.TENX_SUPABASE_ANON_KEY || '').trim();
             const button = form.querySelector('.submit-btn');
             const payload = Object.fromEntries(new FormData(form).entries());
             payload.submittedAt = new Date().toISOString();
@@ -584,18 +587,24 @@
             button.disabled = true;
             button.textContent = 'Reviewing...';
 
-            if (!endpoint) {
-                status.textContent = 'Application validated locally. Add a Google Sheets Apps Script URL or Supabase endpoint to enable live submissions.';
+            if (!supabaseUrl || !supabaseKey) {
+                status.textContent = 'Backend not connected yet. Add your Supabase URL and anon key to config.js (see SUPABASE_SETUP.md).';
                 button.disabled = false;
                 button.textContent = 'Submit Application';
                 return;
             }
 
             try {
-                const response = await fetch(endpoint, {
+                const record = window.buildSupabaseRecord(payload);
+                const response = await fetch(`${supabaseUrl}/rest/v1/applications`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    headers: {
+                        'Content-Type': 'application/json',
+                        apikey: supabaseKey,
+                        Authorization: `Bearer ${supabaseKey}`,
+                        Prefer: 'return=minimal'
+                    },
+                    body: JSON.stringify(record)
                 });
 
                 if (!response.ok) {

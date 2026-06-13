@@ -1,0 +1,3 @@
+// Supabase credentials — see SUPABASE_SETUP.md
+window.TENX_SUPABASE_URL = 'https://xeopgyyoyfcgnwxglijp.supabase.co';
+window.TENX_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhlb3BneXlveWZjZ253eGdsaWpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzNjUyMTIsImV4cCI6MjA5Njk0MTIxMn0.8xorddSrsQCYaIc5cyXT88bQ6ZsOmwyl6RuNrdNzKT8';
