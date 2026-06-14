@@ -2157,3 +2157,256 @@ body::before {
 #pass-overlay.active .pass-note {
     opacity: 1;
 }
+
+/* ── Editorial Quote ─────────────────────────────────── */
+.editorial-quote {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5.5vw, 5rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin: 24px 0 32px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+}
+.editorial-quote strong {
+    font-weight: 700;
+    color: #fff;
+}
+.editorial-quote em {
+    font-style: italic;
+    color: var(--gold-soft);
+    font-weight: 300;
+}
+.manifesto-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0;
+}
+
+/* ── Spotlight Glow Cards ────────────────────────────── */
+[data-glow] {
+    --base: 40;
+    --spread: 60;
+    --hue: calc(var(--base) + (var(--xp, 0.5) * var(--spread)));
+    --spotlight-size: 280px;
+    --border-size: 1px;
+}
+.glow-card {
+    position: relative;
+    background-image: radial-gradient(
+        var(--spotlight-size) var(--spotlight-size) at
+        calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
+        hsl(var(--hue) 60% 55% / 0.07),
+        transparent
+    );
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s ease;
+}
+.glow-card::before,
+.glow-card::after {
+    pointer-events: none;
+    content: "";
+    position: absolute;
+    inset: calc(var(--border-size) * -1);
+    border: var(--border-size) solid transparent;
+    border-radius: inherit;
+    background-attachment: fixed;
+    background-size: calc(100% + 2px) calc(100% + 2px);
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+    mask-clip: padding-box, border-box;
+    mask-composite: intersect;
+}
+.glow-card::before {
+    background-image: radial-gradient(
+        calc(var(--spotlight-size) * 0.7) calc(var(--spotlight-size) * 0.7) at
+        calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
+        hsl(var(--hue) 80% 60% / 0.9), transparent 100%
+    );
+    filter: brightness(1.8);
+}
+.glow-card::after {
+    background-image: radial-gradient(
+        calc(var(--spotlight-size) * 0.45) calc(var(--spotlight-size) * 0.45) at
+        calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
+        hsl(0 0% 100% / 0.7), transparent 100%
+    );
+}
+.glow-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* ── New Button Style ────────────────────────────────── */
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #0a0800;
+    background: linear-gradient(135deg, #ecd19a 0%, #d6a85b 50%, #c49040 100%);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+    box-shadow: 0 0 0 0 rgba(214,168,91,0);
+}
+.primary-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fff8e8 0%, #ecd19a 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.primary-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 40px rgba(214,168,91,0.45), 0 0 0 1px rgba(214,168,91,0.3);
+}
+.primary-btn:hover::before { opacity: 1; }
+.primary-btn span, .primary-btn { isolation: isolate; }
+
+/* ── Pass Preview Section ────────────────────────────── */
+.pass-preview-section {
+    padding: 120px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(214,168,91,0.03) 50%, transparent 100%);
+}
+.pass-preview-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+.pass-preview-copy h2 {
+    margin: 12px 0 20px;
+}
+.pass-preview-copy p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    max-width: 400px;
+}
+.pass-preview-card {
+    display: flex;
+    justify-content: center;
+}
+.preview-pass {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(145deg, #0e0c08 0%, #1c1608 50%, #0e0c08 100%);
+    border: 1px solid rgba(214,168,91,0.4);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(214,168,91,0.12), 0 30px 80px rgba(0,0,0,0.7);
+}
+.preview-pass-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(214,168,91,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+.preview-pass-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px 14px;
+}
+.preview-pass-brand {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+.preview-pass-num {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+}
+.preview-pass-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.25;
+    margin: 0 22px;
+}
+.preview-pass-middle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+    padding: 18px 22px;
+}
+.preview-pass-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.preview-label {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+.preview-val {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(245,239,230,0.3);
+    letter-spacing: 0.04em;
+}
+.preview-active {
+    color: var(--gold) !important;
+    opacity: 1 !important;
+}
+.preview-pass-bottom {
+    padding: 14px 22px 20px;
+}
+.preview-barcode {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.preview-barcode-lines {
+    display: flex;
+    align-items: stretch;
+    height: 30px;
+    opacity: 0.35;
+}
+.preview-barcode-lines span {
+    display: inline-block;
+    height: 100%;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+.preview-barcode-text {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.4;
+}
+@media (max-width: 860px) {
+    .pass-preview-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .pass-preview-card { order: -1; }
+}

@@ -343,6 +343,33 @@
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 
+        // --- Spotlight Glow Cards ---
+        (function initGlowCards() {
+            const cards = document.querySelectorAll('.glow-card');
+            if (!cards.length) return;
+            document.addEventListener('pointermove', (e) => {
+                cards.forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--x', (e.clientX - rect.left).toFixed(1));
+                    card.style.setProperty('--y', (e.clientY - rect.top).toFixed(1));
+                    card.style.setProperty('--xp', (e.clientX / window.innerWidth).toFixed(2));
+                });
+            });
+        })();
+
+        // --- Preview Barcode ---
+        (function generatePreviewBarcode() {
+            const el = document.getElementById('preview-barcode');
+            if (!el) return;
+            let bars = '';
+            for (let i = 0; i < 44; i++) {
+                const w = Math.random() > 0.5 ? 3 : 1;
+                const gap = Math.floor(Math.random() * 4) + 1;
+                bars += `<span style="width:${w}px;margin-right:${gap}px"></span>`;
+            }
+            el.innerHTML = bars;
+        })();
+
         // --- Decryption Typography Animation ---
         function decryptText(element, delayStart = 300) {
             const originalHtml = element.innerHTML;
