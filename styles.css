@@ -2188,10 +2188,12 @@ body::before {
 }
 .manifesto-sub {
     font-size: 1rem;
-    color: var(--muted);
-    line-height: 1.7;
-    max-width: 520px;
+    color: rgba(245,239,230,0.52);
+    line-height: 1.85;
+    max-width: 500px;
     margin: 0;
+    font-weight: 300;
+    letter-spacing: 0.012em;
 }
 
 /* ── Spotlight Glow Cards ────────────────────────────── */
