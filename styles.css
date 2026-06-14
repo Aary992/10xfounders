@@ -455,10 +455,12 @@ h1 {
 }
 
 .value-content p {
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.6;
+    font-size: 0.9rem;
+    color: rgba(245,239,230,0.52);
+    line-height: 1.72;
     margin: 0;
+    letter-spacing: 0.01em;
+    font-weight: 300;
 }
 
 /* ========================================
