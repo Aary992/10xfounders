@@ -585,47 +585,11 @@
                         <div class="pass-overlay-bg"></div>
                         <div class="pass-overlay-content">
                             <p class="pass-overlay-eyebrow">Application Received</p>
-                            <div class="member-pass">
-                                <div class="pass-shine"></div>
-                                <div class="pass-top">
-                                    <div class="pass-logo-area">
-                                        <span class="pass-brand">10x founders</span>
-                                        <span class="pass-city">Mumbai, India · Private Circle</span>
-                                    </div>
-                                    <div class="pass-member-num">No. ${memberNum}</div>
-                                </div>
-                                <div class="pass-divider"></div>
-                                <div class="pass-middle">
-                                    <div class="pass-field">
-                                        <span class="pass-label">Member</span>
-                                        <span class="pass-val">${escapeHtml(nameVal)}</span>
-                                    </div>
-                                    <div class="pass-field">
-                                        <span class="pass-label">Venture</span>
-                                        <span class="pass-val">${escapeHtml(companyVal)}</span>
-                                    </div>
-                                    <div class="pass-field">
-                                        <span class="pass-label">Status</span>
-                                        <span class="pass-val">Pending Review</span>
-                                    </div>
-                                    <div class="pass-field">
-                                        <span class="pass-label">Access</span>
-                                        <span class="${priorityClass}">${priorityLabel}</span>
-                                    </div>
-                                </div>
-                                <div class="pass-divider"></div>
-                                <div class="pass-bottom">
-                                    <div class="pass-barcode">
-                                        <div class="barcode-lines">${bars}</div>
-                                        <span class="barcode-text">TXF MUM ${memberNum} · ${issueDate}</span>
-                                    </div>
-                                    <div class="pass-cohort">
-                                        <span class="pass-label">Cohort</span>
-                                        <span class="pass-val">01 · 2026</span>
-                                    </div>
-                                </div>
+                            <div class="card-pass-wrap">
+                                <img src="assets/member-card.png" alt="10x founders member pass" class="card-pass-img">
+                                <div class="card-pass-number">#${memberNum}</div>
                             </div>
-                            <p class="pass-note">Screenshot this. If admitted, you'll receive a WhatsApp message referencing No. ${memberNum}. We review every Sunday.</p>
+                            <p class="pass-note">Screenshot this. If admitted, you'll receive a WhatsApp message referencing <strong>#${memberNum}</strong>. We review every Sunday.</p>
                         </div>
                     </div>
                 `;
