@@ -2554,13 +2554,47 @@ body::before {
     transition: opacity 0.8s ease 3.2s;
 }
 
+.door-logo {
+    height: 28px;
+    width: auto;
+    opacity: 0;
+    filter: brightness(0) saturate(100%) invert(76%) sepia(28%) saturate(600%) hue-rotate(5deg) brightness(95%);
+    transition: opacity 0.8s ease 2.2s;
+    margin-bottom: 4px;
+}
+.doors-overlay.open .door-logo { opacity: 0.75; }
+
+.door-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(214,168,91,0.35);
+    opacity: 0;
+    transition: opacity 0.8s ease 2.4s;
+    margin: 4px 0;
+}
+.doors-overlay.open .door-divider { opacity: 1; }
+
+.door-label {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(214,168,91,0.5);
+    margin: 0 0 8px;
+    opacity: 0;
+    transition: opacity 0.8s ease 2.5s;
+}
+.doors-overlay.open .door-label { opacity: 1; }
+
 .door-tagline {
     font-family: var(--serif);
-    font-size: clamp(1.2rem, 3vw, 2rem);
-    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style: normal;
     font-weight: 300;
-    color: rgba(245,239,230,0.4);
-    margin: 12px 0 0;
+    color: rgba(245,239,230,0.45);
+    margin: 8px 0 0;
+    letter-spacing: 0.04em;
     opacity: 0;
     transition: opacity 0.8s ease 3.7s;
 }
