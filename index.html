@@ -40,27 +40,11 @@
         <!-- HERO -->
         <section class="hero section-shell">
             <div class="hero-copy reveal">
-                <p class="eyebrow">Mumbai, India · Invite-Only · IFYKYK</p>
+                <p class="eyebrow">Mumbai, India · Invite-Only</p>
                 <h1>Access is earned.<br>Not bought.</h1>
                 <p class="hero-subtitle">A curated ecosystem for young founders building with intensity, discretion, and momentum. No crowded mixers. No pitch theatre. Just the right room.</p>
                 <div class="hero-actions">
                     <a class="primary-btn" href="#apply">Request Access</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-num" data-target="547">0</span>
-                        <span class="stat-label">Applications</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-num static">&lt;4%</span>
-                        <span class="stat-label">Acceptance Rate</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-num static">₹0</span>
-                        <span class="stat-label">To Apply</span>
-                    </div>
                 </div>
             </div>
         </section>
@@ -68,20 +52,16 @@
         <!-- SOCIAL PROOF TICKER -->
         <div class="ticker-bar">
             <div class="ticker-track">
-                <span>New application from South Mumbai · </span>
-                <span>Waitlist position #312 claimed · </span>
-                <span>3 members accepted this week · </span>
-                <span>Next 8-seat dinner: seats full · </span>
-                <span>Application from Powai reviewed · </span>
-                <span>IFYKYK · </span>
-                <span>Seaface Sprint #14 confirmed · </span>
-                <span>New application from South Mumbai · </span>
-                <span>Waitlist position #312 claimed · </span>
-                <span>3 members accepted this week · </span>
-                <span>Next 8-seat dinner: seats full · </span>
-                <span>Application from Powai reviewed · </span>
-                <span>IFYKYK · </span>
-                <span>Seaface Sprint #14 confirmed · </span>
+                <span>Access is earned. Not bought. · </span>
+                <span>Mumbai, India · </span>
+                <span>Invite-Only · </span>
+                <span>Discretion · Intensity · Momentum · </span>
+                <span>Curating Mumbai's top 1% of young builders · </span>
+                <span>Access is earned. Not bought. · </span>
+                <span>Mumbai, India · </span>
+                <span>Invite-Only · </span>
+                <span>Discretion · Intensity · Momentum · </span>
+                <span>Curating Mumbai's top 1% of young builders · </span>
             </div>
         </div>
 
@@ -316,8 +296,6 @@
     <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-outline" id="cursor-outline"></div>
 
-    <!-- GHOST TOAST CONTAINER -->
-    <div class="toast-container" id="toast-container"></div>
 
     <!-- HIDDEN ACCESS TERMINAL -->
     <div id="terminal-overlay" class="terminal-overlay" style="display: none;">
@@ -578,47 +556,135 @@
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
 
+            // Extract values before modifying the form DOM
+            const formData = new FormData(form);
+            const nameVal = formData.get('name') || '';
+            const companyVal = formData.get('startup') || '';
+            const referralVal = formData.get('referral') || '';
+
             const supabaseUrl = (window.TENX_SUPABASE_URL || '').trim().replace(/\/$/, '');
             const supabaseKey = (window.TENX_SUPABASE_ANON_KEY || '').trim();
             const button = form.querySelector('.submit-btn');
-            const payload = Object.fromEntries(new FormData(form).entries());
+            const payload = Object.fromEntries(formData.entries());
             payload.submittedAt = new Date().toISOString();
 
             button.disabled = true;
             button.textContent = 'Reviewing...';
 
+            let isLocalSimulation = false;
             if (!supabaseUrl || !supabaseKey) {
-                status.textContent = 'Backend not connected yet. Add your Supabase URL and anon key to config.js (see SUPABASE_SETUP.md).';
-                button.disabled = false;
-                button.textContent = 'Submit Application';
-                return;
+                console.warn('[10x founders] Supabase credentials not found. Running in local simulation mode.');
+                isLocalSimulation = true;
             }
 
-            try {
-                const record = window.buildSupabaseRecord(payload);
-                const response = await fetch(`${supabaseUrl}/rest/v1/applications`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        apikey: supabaseKey,
-                        Authorization: `Bearer ${supabaseKey}`,
-                        Prefer: 'return=minimal'
-                    },
-                    body: JSON.stringify(record)
-                });
+            if (!isLocalSimulation) {
+                try {
+                    const record = window.buildSupabaseRecord(payload);
+                    const response = await fetch(`${supabaseUrl}/rest/v1/applications`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            apikey: supabaseKey,
+                            Authorization: `Bearer ${supabaseKey}`,
+                            Prefer: 'return=minimal'
+                        },
+                        body: JSON.stringify(record)
+                    });
 
-                if (!response.ok) {
-                    throw new Error('Submission failed');
+                    if (!response.ok) {
+                        throw new Error('Submission failed');
+                    }
+                } catch (error) {
+                    status.textContent = 'Submission could not be completed. Please try again or contact the team directly.';
+                    button.disabled = false;
+                    button.textContent = 'Submit Application';
+                    return;
                 }
-
-                form.reset();
-                status.textContent = 'Application received. If there is fit, you will hear from us quietly.';
-                button.textContent = 'Application Received';
-            } catch (error) {
-                status.textContent = 'Submission could not be completed. Please try again or contact the team directly.';
-                button.disabled = false;
-                button.textContent = 'Submit Application';
             }
+
+            // Transition to loading/vetting state
+            form.innerHTML = `
+                <div class="waitlist-loading-container">
+                    <div class="loader-spinner"></div>
+                    <div class="loader-steps">
+                        <div class="loader-step active" id="loader-step-1">Vetting submission profile...</div>
+                        <div class="loader-step" id="loader-step-2">Registering queue node...</div>
+                        <div class="loader-step" id="loader-step-3">Securing confidential payload...</div>
+                    </div>
+                </div>
+            `;
+
+            const step1 = document.getElementById('loader-step-1');
+            const step2 = document.getElementById('loader-step-2');
+            const step3 = document.getElementById('loader-step-3');
+
+            function escapeHtml(str) {
+                return str
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            // Step 1 -> Step 2
+            setTimeout(() => {
+                if (step1 && step2) {
+                    step1.classList.remove('active');
+                    step1.classList.add('completed');
+                    step2.classList.add('active');
+                }
+            }, 1000);
+
+            // Step 2 -> Step 3
+            setTimeout(() => {
+                if (step2 && step3) {
+                    step2.classList.remove('active');
+                    step2.classList.add('completed');
+                    step3.classList.add('active');
+                }
+            }, 2000);
+
+            // Step 3 -> Show Waitlist Ticket
+            setTimeout(() => {
+                const randomSerial = Math.floor(1000 + Math.random() * 9000);
+                const ticketSerial = `#TXF-MUM-${randomSerial}`;
+                const hasReferral = referralVal.trim().length > 0;
+                const priorityLevel = hasReferral ? 'High Priority' : 'Standard';
+                const priorityClass = hasReferral ? 'detail-val priority-high' : 'detail-val';
+
+                form.innerHTML = `
+                    <div class="waitlist-ticket-container">
+                        <div class="ticket-header">
+                            <span class="ticket-badge">Confidential Waitlist Pass</span>
+                            <span class="ticket-serial">${ticketSerial}</span>
+                        </div>
+                        <div class="ticket-body">
+                            <h3 class="ticket-status-title">Status: <span class="status-badge-val">Pending Vibe Check</span></h3>
+                            
+                            <div class="ticket-details-grid">
+                                <div class="ticket-detail">
+                                    <span class="detail-label">Holder</span>
+                                    <span class="detail-val" title="${escapeHtml(nameVal)}">${escapeHtml(nameVal)}</span>
+                                </div>
+                                <div class="ticket-detail">
+                                    <span class="detail-label">Company</span>
+                                    <span class="detail-val" title="${escapeHtml(companyVal)}">${escapeHtml(companyVal)}</span>
+                                </div>
+                                <div class="ticket-detail">
+                                    <span class="detail-label">Priority</span>
+                                    <span class="${priorityClass}">${priorityLevel}</span>
+                                </div>
+                            </div>
+
+                            <div class="ticket-message">
+                                <p>Your spot in the private queue is secured. We manually audit applications every Sunday. If there is alignment, you will receive a secure WhatsApp invitation with your digital pass credentials.</p>
+                                <p class="ticket-warning">Multiple submissions will result in immediate blacklist.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 3000);
         });
 
         // --- Web Audio Synthesizer ---
@@ -1003,70 +1069,7 @@
         });
         document.documentElement.style.setProperty('--scroll-y', `${window.scrollY}`);
 
-        // --- Ghost Notifications (Live Toasts) ---
-        const toastContainer = document.getElementById('toast-container');
-        const toastMessages = [
-            "New application from Colaba.",
-            "Waitlist position #314 claimed.",
-            "A SaaS founder with ₹18Cr+ ARR just applied.",
-            "Referral code verified: priority applicant queued.",
-            "Next 8-seat dinner: 1 slot remaining.",
-            "A D2C founder from Powai was reviewed.",
-            "Seaface Sprints: 4 slots reserved for tomorrow sunrise.",
-            "Bypass token activated by a Fintech builder."
-        ];
 
-        function spawnToast() {
-            if (!toastContainer) return;
-            
-            const activeToasts = toastContainer.querySelectorAll('.toast');
-            if (activeToasts.length >= 3) {
-                activeToasts[0].classList.remove('active');
-                setTimeout(() => {
-                    activeToasts[0].remove();
-                }, 400);
-            }
-
-            const message = toastMessages[Math.floor(Math.random() * toastMessages.length)];
-            
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `
-                <div class="toast-pulse"></div>
-                <div class="toast-message">${message}</div>
-            `;
-            
-            toastContainer.appendChild(toast);
-            
-            if (window.updateInteractiveHovers) {
-                window.updateInteractiveHovers();
-            }
-
-            toast.offsetHeight; // force reflow
-            toast.classList.add('active');
-
-            if (window.playHoverClick) {
-                window.playHoverClick();
-            }
-
-            setTimeout(() => {
-                toast.classList.remove('active');
-                setTimeout(() => {
-                    toast.remove();
-                }, 400);
-            }, 5000);
-        }
-
-        setTimeout(spawnToast, 6000);
-
-        function scheduleNextToast() {
-            const delay = 12000 + Math.random() * 8000;
-            setTimeout(() => {
-                spawnToast();
-                scheduleNextToast();
-            }, delay);
-        }
-        scheduleNextToast();
 
         // --- IFYKYK Console Easter Egg ---
         console.log(
