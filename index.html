@@ -878,6 +878,75 @@
         );
     </script>
 
+    <!-- Mesh Gradient Background -->
+    <script>
+        (function initMeshGradient() {
+            const canvas = document.getElementById('mesh-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+            if (window.innerWidth <= 900) { canvas.style.display = 'none'; return; }
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
+            renderer.setClearColor(0x000000, 0);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+            const vertexShader = `
+                uniform float time;
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    vec3 pos = position;
+                    pos.y += sin(pos.x * 3.0 + time * 0.08) * 0.06;
+                    pos.x += cos(pos.y * 2.5 + time * 0.06) * 0.04;
+                    gl_Position = vec4(pos, 1.0);
+                }
+            `;
+
+            const fragmentShader = `
+                uniform float time;
+                varying vec2 vUv;
+                void main() {
+                    vec2 uv = vUv;
+                    float t = time * 0.04;
+                    float n = sin(uv.x * 6.0 + t) * cos(uv.y * 5.0 + t * 0.7);
+                    n += sin(uv.x * 11.0 - t * 0.8) * cos(uv.y * 9.0 + t * 0.5) * 0.4;
+                    n = n * 0.5 + 0.5;
+                    vec3 dark  = vec3(0.04, 0.03, 0.01);
+                    vec3 light = vec3(0.22, 0.17, 0.08);
+                    vec3 col = mix(dark, light, clamp(n, 0.0, 1.0));
+                    float dist = length(uv - vec2(0.5));
+                    float vig = 1.0 - smoothstep(0.2, 0.85, dist);
+                    gl_FragColor = vec4(col, vig * 0.6);
+                }
+            `;
+
+            const uniforms = { time: { value: 0.0 } };
+            const material = new THREE.ShaderMaterial({
+                uniforms, vertexShader, fragmentShader,
+                transparent: true, depthWrite: false,
+                blending: THREE.AdditiveBlending,
+            });
+            const geometry = new THREE.PlaneGeometry(2, 2, 24, 24);
+            scene.add(new THREE.Mesh(geometry, material));
+
+            function resize() {
+                const w = canvas.parentElement.offsetWidth;
+                const h = canvas.parentElement.offsetHeight;
+                renderer.setSize(w, h, false);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            (function animate(ts) {
+                uniforms.time.value = ts * 0.001;
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            })(0);
+        })();
+    </script>
+
     <!-- WebGL Ambient Shader -->
     <script>
         (function initShader() {
