@@ -2455,3 +2455,131 @@ body::before {
     pointer-events: none;
     line-height: 9vh;
 }
+
+/* ── Vault Doors ─────────────────────────────────────── */
+.doors-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    background: #030302;
+    transition: opacity 0.5s ease;
+}
+
+.doors-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: #080705;
+    transition: transform 2.6s cubic-bezier(0.87, 0, 0.13, 1);
+    z-index: 2;
+    will-change: transform;
+}
+
+.door-left {
+    left: 0;
+    border-right: 1px solid rgba(214, 168, 91, 0.3);
+}
+
+.door-right {
+    right: 0;
+    border-left: 1px solid rgba(214, 168, 91, 0.3);
+}
+
+.doors-overlay.open .door-left  { transform: translateX(-100%); }
+.doors-overlay.open .door-right { transform: translateX(100%); }
+
+.door-content {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 1;
+    text-align: center;
+    padding: 24px;
+    background: #030302;
+}
+
+.door-bloom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse at center, rgba(214,168,91,0.1) 0%, transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.4s ease 2.2s;
+}
+
+.doors-overlay.open .door-bloom { opacity: 1; }
+
+.door-serial {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin: 0;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1.1s ease 2.4s, transform 1.1s cubic-bezier(0.16,1,0.3,1) 2.4s;
+    line-height: 1;
+}
+
+.door-name {
+    font-family: var(--sans);
+    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(245,239,230,0.5);
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease 3.2s;
+}
+
+.door-tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(245,239,230,0.4);
+    margin: 12px 0 0;
+    opacity: 0;
+    transition: opacity 0.8s ease 3.7s;
+}
+
+.door-note {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 16px 0 0;
+    opacity: 0;
+    max-width: 340px;
+    line-height: 1.6;
+    transition: opacity 0.7s ease 2.8s;
+}
+
+.doors-overlay.open .door-serial,
+.doors-overlay.open .door-name,
+.doors-overlay.open .door-tagline,
+.doors-overlay.open .door-note {
+    opacity: 1;
+    transform: scale(1);
+}
