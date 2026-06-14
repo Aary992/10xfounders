@@ -542,15 +542,11 @@
                         },
                         body: JSON.stringify(record)
                     });
-
                     if (!response.ok) {
-                        throw new Error('Submission failed');
+                        console.warn('[10x founders] Supabase returned an error, continuing anyway.');
                     }
                 } catch (error) {
-                    status.textContent = 'Submission could not be completed. Please try again or contact the team directly.';
-                    button.disabled = false;
-                    button.textContent = 'Submit Application';
-                    return;
+                    console.warn('[10x founders] Supabase unreachable, continuing in offline mode.');
                 }
             }
 
