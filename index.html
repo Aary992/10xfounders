@@ -495,8 +495,7 @@
         const form = document.getElementById('waitlist-form');
         const status = document.getElementById('form-status');
 
-        form.addEventListener('submit', async (event) => {
-            event.preventDefault();
+        window.handleFormSubmit = async function() {
 
             // Extract values before modifying the form DOM
             const formData = new FormData(form);
