@@ -91,8 +91,8 @@ img {
 
 .bg-wash {
     background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.66) 52%, #030303 94%),
-        radial-gradient(circle at 52% 32%, transparent 0%, rgba(0, 0, 0, 0.24) 42%, rgba(0, 0, 0, 0.84) 100%);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.5) 52%, rgba(3,3,3,0.9) 94%),
+        radial-gradient(circle at 52% 32%, transparent 0%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 .bg-noise {
