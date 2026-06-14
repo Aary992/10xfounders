@@ -2555,22 +2555,22 @@ body::before {
 }
 
 .door-logo {
-    height: 28px;
+    height: 44px;
     width: auto;
     opacity: 0;
-    filter: brightness(0) saturate(100%) invert(76%) sepia(28%) saturate(600%) hue-rotate(5deg) brightness(95%);
-    transition: opacity 0.8s ease 2.2s;
-    margin-bottom: 4px;
+    filter: brightness(0) invert(1) sepia(1) saturate(0.5) brightness(0.85);
+    transition: opacity 0.9s ease 2.2s;
+    margin-bottom: 8px;
 }
-.doors-overlay.open .door-logo { opacity: 0.75; }
+.doors-overlay.open .door-logo { opacity: 0.6; }
 
 .door-divider {
-    width: 40px;
+    width: 80px;
     height: 1px;
-    background: rgba(214,168,91,0.35);
+    background: rgba(214,168,91,0.4);
     opacity: 0;
     transition: opacity 0.8s ease 2.4s;
-    margin: 4px 0;
+    margin: 8px 0 12px;
 }
 .doors-overlay.open .door-divider { opacity: 1; }
 
