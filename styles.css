@@ -2556,14 +2556,14 @@ body::before {
 }
 
 .door-logo {
-    height: 44px;
+    height: 52px;
     width: auto;
     opacity: 0;
-    filter: brightness(0) invert(1) sepia(1) saturate(0.5) brightness(0.85);
+    filter: brightness(0) invert(1) sepia(1) saturate(0.8) hue-rotate(5deg) brightness(0.9);
     transition: opacity 0.9s ease 2.2s;
     margin-bottom: 8px;
 }
-.doors-overlay.open .door-logo { opacity: 0.6; }
+.doors-overlay.open .door-logo { opacity: 0.55; }
 
 .door-divider {
     width: 80px;
