@@ -595,7 +595,7 @@
                 }
             }, 2000);
 
-            // Show Member Pass
+            // Show fullscreen cinematic member pass
             setTimeout(() => {
                 const BASE_COUNT = 847;
                 const storageKey = 'tenx_reg_count';
@@ -605,68 +605,71 @@
 
                 const memberNum = String(newCount).padStart(4, '0');
                 const hasReferral = referralVal.trim().length > 0;
-                const priorityLabel = hasReferral ? 'Priority' : 'Standard';
+                const priorityLabel = hasReferral ? 'Priority Member' : 'Standard';
                 const priorityClass = hasReferral ? 'pass-priority priority-high' : 'pass-priority';
                 const issueDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
-                form.innerHTML = `
-                    <div class="member-pass-wrap">
-                        <div class="member-pass">
-                            <div class="pass-shine"></div>
-                            <div class="pass-top">
-                                <div class="pass-logo-area">
-                                    <span class="pass-brand">10x founders</span>
-                                    <span class="pass-city">Mumbai, India · Private Circle</span>
+                // Build barcode
+                let bars = '';
+                for (let i = 0; i < 52; i++) {
+                    const w = Math.random() > 0.5 ? 3 : 1;
+                    const gap = Math.floor(Math.random() * 4) + 1;
+                    bars += `<span style="width:${w}px;margin-right:${gap}px"></span>`;
+                }
+
+                const overlay = document.createElement('div');
+                overlay.id = 'pass-overlay';
+                overlay.innerHTML = `
+                    <div class="pass-overlay-inner">
+                        <div class="pass-overlay-bg"></div>
+                        <div class="pass-overlay-content">
+                            <p class="pass-overlay-eyebrow">Application Received</p>
+                            <div class="member-pass">
+                                <div class="pass-shine"></div>
+                                <div class="pass-top">
+                                    <div class="pass-logo-area">
+                                        <span class="pass-brand">10x founders</span>
+                                        <span class="pass-city">Mumbai, India · Private Circle</span>
+                                    </div>
+                                    <div class="pass-member-num">No. ${memberNum}</div>
                                 </div>
-                                <div class="pass-member-num">No. ${memberNum}</div>
+                                <div class="pass-divider"></div>
+                                <div class="pass-middle">
+                                    <div class="pass-field">
+                                        <span class="pass-label">Member</span>
+                                        <span class="pass-val">${escapeHtml(nameVal)}</span>
+                                    </div>
+                                    <div class="pass-field">
+                                        <span class="pass-label">Venture</span>
+                                        <span class="pass-val">${escapeHtml(companyVal)}</span>
+                                    </div>
+                                    <div class="pass-field">
+                                        <span class="pass-label">Status</span>
+                                        <span class="pass-val">Pending Review</span>
+                                    </div>
+                                    <div class="pass-field">
+                                        <span class="pass-label">Access</span>
+                                        <span class="${priorityClass}">${priorityLabel}</span>
+                                    </div>
+                                </div>
+                                <div class="pass-divider"></div>
+                                <div class="pass-bottom">
+                                    <div class="pass-barcode">
+                                        <div class="barcode-lines">${bars}</div>
+                                        <span class="barcode-text">TXF MUM ${memberNum} · ${issueDate}</span>
+                                    </div>
+                                    <div class="pass-cohort">
+                                        <span class="pass-label">Cohort</span>
+                                        <span class="pass-val">01 · 2026</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="pass-divider"></div>
-                            <div class="pass-middle">
-                                <div class="pass-field">
-                                    <span class="pass-label">Member</span>
-                                    <span class="pass-val">${escapeHtml(nameVal)}</span>
-                                </div>
-                                <div class="pass-field">
-                                    <span class="pass-label">Venture</span>
-                                    <span class="pass-val">${escapeHtml(companyVal)}</span>
-                                </div>
-                                <div class="pass-field">
-                                    <span class="pass-label">Status</span>
-                                    <span class="pass-val">Pending Review</span>
-                                </div>
-                                <div class="pass-field">
-                                    <span class="pass-label">Access</span>
-                                    <span class="${priorityClass}">${priorityLabel}</span>
-                                </div>
-                            </div>
-                            <div class="pass-divider"></div>
-                            <div class="pass-bottom">
-                                <div class="pass-barcode">
-                                    <div class="barcode-lines"></div>
-                                    <span class="barcode-text">TXF MUM ${memberNum} · ${issueDate}</span>
-                                </div>
-                                <div class="pass-cohort">
-                                    <span class="pass-label">Cohort</span>
-                                    <span class="pass-val">01 · 2026</span>
-                                </div>
-                            </div>
+                            <p class="pass-note">Screenshot this. If admitted, you'll receive a WhatsApp message referencing No. ${memberNum}. We review every Sunday.</p>
                         </div>
-                        <p class="pass-note">This is your application receipt. Screenshot it and keep it. If admitted, you will get a WhatsApp message referencing this number. We review every Sunday.</p>
-                        <p class="pass-warning">Multiple submissions result in immediate removal.</p>
                     </div>
                 `;
-
-                // Animate barcode lines
-                const barcodeEl = form.querySelector('.barcode-lines');
-                if (barcodeEl) {
-                    let bars = '';
-                    for (let i = 0; i < 48; i++) {
-                        const w = Math.random() > 0.5 ? 2 : 1;
-                        const gap = Math.floor(Math.random() * 4) + 1;
-                        bars += `<span style="width:${w}px;margin-right:${gap}px"></span>`;
-                    }
-                    barcodeEl.innerHTML = bars;
-                }
+                document.body.appendChild(overlay);
+                requestAnimationFrame(() => overlay.classList.add('active'));
             }, 3000);
         });
 
