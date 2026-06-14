@@ -11,10 +11,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="form-fields.js"></script>
     <script src="config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 </head>
 <body>
     <div class="site-bg" aria-hidden="true">
         <img src="assets/cinematic-hero.png" alt="">
+        <canvas id="shader-canvas"></canvas>
         <div class="bg-wash"></div>
         <div class="bg-noise"></div>
     </div>
@@ -110,90 +112,89 @@
             </div>
         </section>
 
-        <!-- CLASSIFIED: INSIDE THE ROOM -->
-        <section class="classified section-shell">
-            <div class="classified-header reveal">
-                <p class="section-kicker">Classified</p>
-                <h2>Inside the room.</h2>
-                <p class="classified-subtitle">Recent activity from the ecosystem. Details redacted.</p>
+        <!-- THE FLOW -->
+        <section class="flow-section section-shell">
+            <div class="flow-header reveal">
+                <p class="flow-label">The Flow</p>
+                <h2 class="flow-heading">You're not joining a club.<br>You're getting a room.</h2>
             </div>
-            <div class="classified-grid">
-                <div class="classified-card reveal">
-                    <div class="classified-image">
-                        <img src="assets/redacted_event.png" alt="">
-                        <div class="classified-stamp">MEMBERS ONLY</div>
-                    </div>
-                    <div class="classified-info">
-                        <span class="classified-date">May 2026</span>
-                        <h4>Rooftop Strategy Session</h4>
-                        <p class="redacted-line"><span class="redact-block">18 elite</span> founders, <span class="redact-block">₹150Cr+</span> combined MRR in the room.</p>
-                        <p class="redacted-line">Location: <span class="redact-block">Colaba Rooftop</span>, South Mumbai (IFYKYK)</p>
+            <div class="flow-grid">
+                <div class="flow-item reveal">
+                    <span class="flow-num">01</span>
+                    <div class="flow-item-body">
+                        <h3>The Sessions</h3>
+                        <p>We convene in small rooms. No panels, no stages, no decks. Just founders who've earned the seat, solving what actually matters.</p>
                     </div>
                 </div>
-                <div class="classified-card reveal">
-                    <div class="classified-image">
-                        <img src="assets/value_discretion.png" alt="">
-                        <div class="classified-stamp">INVITE ONLY</div>
-                    </div>
-                    <div class="classified-info">
-                        <span class="classified-date">Apr 2026</span>
-                        <h4>8-Seat Dinner: D2C Founders</h4>
-                        <p class="redacted-line">Attendees: <span class="redact-block">Zepto Co-founder</span>, <span class="redact-block">InMobi Founder</span>, and 6 others.</p>
-                        <p class="redacted-line">Outcome: <span class="redact-block">12 warm</span> intros, <span class="redact-block">2 term</span> sheets discussed.</p>
+                <div class="flow-item reveal">
+                    <span class="flow-num">02</span>
+                    <div class="flow-item-body">
+                        <h3>The Backchannel</h3>
+                        <p>A private, always-on channel. Deal flow, warm intros, hiring signal, and raw advice — before it reaches the public internet.</p>
                     </div>
                 </div>
-                <div class="classified-card reveal">
-                    <div class="classified-image">
-                        <img src="assets/value_intensity.png" alt="">
-                        <div class="classified-stamp">CLOSED EVENT</div>
+                <div class="flow-item reveal">
+                    <span class="flow-num">03</span>
+                    <div class="flow-item-body">
+                        <h3>The Introductions</h3>
+                        <p>One curated intro is worth a hundred cold DMs. We make the ones that matter — to capital, to talent, to the people you actually need to know.</p>
                     </div>
-                    <div class="classified-info">
-                        <span class="classified-date">Mar 2026</span>
-                        <h4>Dawn Run #11 · Marine Drive</h4>
-                        <p class="redacted-line"><span class="redact-block">14 founders</span> ran. Post-run session at <span class="redact-block">Subko Cafe</span>.</p>
-                        <p class="redacted-line"><span class="redact-block">3 partnerships</span> formed before 8 AM (IFYKYK).</p>
+                </div>
+                <div class="flow-item reveal">
+                    <span class="flow-num">04</span>
+                    <div class="flow-item-body">
+                        <h3>The Room</h3>
+                        <p>Wherever we are — a rooftop in Colaba, a villa in Alibaug, Marine Drive at 6am — the room is defined by who is in it. That never changes.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- RITUALS -->
-        <section class="rituals section-shell">
-            <p class="section-kicker reveal">Rituals</p>
-            <div class="rituals-list">
-                <div class="ritual-item reveal">
-                    <span class="ritual-num">01</span>
-                    <div class="ritual-info">
-                        <h3>Seaface Sprints</h3>
-                        <p>Weekly sunrise runs along Marine Drive, Juhu, and Worli Sea Face. You can't pitch when your heart rate is at 150. Sweat equity bonds the room harder than business cards.</p>
+        <!-- HOW YOU GET IN -->
+        <section class="entry-section section-shell">
+            <div class="entry-header reveal">
+                <p class="flow-label">How You Get In</p>
+                <h2 class="flow-heading">A filter. Not a welcome mat.</h2>
+            </div>
+            <div class="entry-steps">
+                <div class="entry-step reveal">
+                    <div class="entry-step-inner">
+                        <span class="entry-num">01</span>
+                        <div class="entry-connector"></div>
+                    </div>
+                    <div class="entry-copy">
+                        <h4>Apply</h4>
+                        <p>Fill out the form. Be specific. What you're building, what you've done, who sent you.</p>
                     </div>
                 </div>
-                <div class="ritual-item reveal">
-                    <span class="ritual-num">02</span>
-                    <div class="ritual-info">
-                        <h3>8-Seat Dinners</h3>
-                        <p>Confidential, closed-door dinners under strict Chatham House rules. Curated by stage or sector. We bring the bottlenecks, the room brings the answers.</p>
+                <div class="entry-step reveal">
+                    <div class="entry-step-inner">
+                        <span class="entry-num">02</span>
+                        <div class="entry-connector"></div>
+                    </div>
+                    <div class="entry-copy">
+                        <h4>We Review</h4>
+                        <p>Every Sunday. Manually. No algorithm, no automation. We read every application ourselves.</p>
                     </div>
                 </div>
-                <div class="ritual-item reveal">
-                    <span class="ritual-num">03</span>
-                    <div class="ritual-info">
-                        <h3>Filter Coffee Briefings</h3>
-                        <p>Unstructured, high-signal Saturday morning coffee talks at select roasteries in Bandra and Colaba. No agendas, no presentations—just raw, unvetted peer updates.</p>
+                <div class="entry-step reveal">
+                    <div class="entry-step-inner">
+                        <span class="entry-num">03</span>
+                        <div class="entry-connector"></div>
+                    </div>
+                    <div class="entry-copy">
+                        <h4>Vibe Check</h4>
+                        <p>If shortlisted, you'll be invited to one session as a guest. Earn the room — or don't come back.</p>
                     </div>
                 </div>
-                <div class="ritual-item reveal">
-                    <span class="ritual-num">04</span>
-                    <div class="ritual-info">
-                        <h3>The Node (Offline & Async)</h3>
-                        <p>Monthly cross-town mixers paired with private online nodes. Connect with Bombay's tech ecosystem asynchronously or in-person with zero friction.</p>
+                <div class="entry-step reveal">
+                    <div class="entry-step-inner">
+                        <span class="entry-num">04</span>
+                        <div class="entry-connector entry-connector--last"></div>
                     </div>
-                </div>
-                <div class="ritual-item reveal">
-                    <span class="ritual-num">05</span>
-                    <div class="ritual-info">
-                        <h3>The Backchannel</h3>
-                        <p>A hyper-vetted, always-on private group. Deal flow, hiring leads, fundraising intros, and raw founder advice—before it hits the public internet.</p>
+                    <div class="entry-copy">
+                        <h4>You're In</h4>
+                        <p>Your pass is issued. Your seat is set. The room is yours — for as long as you keep earning it.</p>
                     </div>
                 </div>
             </div>
@@ -1078,6 +1079,106 @@
             "font-family: monospace; font-size: 14px; color: #a9a19a; font-style: italic;",
             "font-family: monospace; font-size: 11px; color: rgba(214, 168, 91, 0.5);"
         );
+    </script>
+
+    <!-- WebGL Ambient Shader -->
+    <script>
+        (function initShader() {
+            const canvas = document.getElementById('shader-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            // --- Three.js scene setup ---
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            renderer.setClearColor(0x000000, 0);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+            // --- Vertex Shader (very low intensity, almost no vertex displacement) ---
+            const vertexShader = `
+                uniform float time;
+                varying vec2 vUv;
+
+                void main() {
+                    vUv = uv;
+                    vec3 pos = position;
+                    // Extremely subtle vertex displacement
+                    pos.y += sin(pos.x * 8.0 + time * 0.18) * 0.008;
+                    pos.x += cos(pos.y * 6.0 + time * 0.12) * 0.005;
+                    gl_Position = vec4(pos, 1.0);
+                }
+            `;
+
+            // --- Fragment Shader: slow noise, amber/gold brand palette ---
+            const fragmentShader = `
+                uniform float time;
+                varying vec2 vUv;
+
+                void main() {
+                    vec2 uv = vUv;
+
+                    // Very slow animated noise
+                    float t = time * 0.06;
+                    float noise  = sin(uv.x * 12.0 + t) * cos(uv.y * 9.0 + t * 0.7);
+                    noise += sin(uv.x * 22.0 - t * 0.9) * cos(uv.y * 16.0 + t * 0.5) * 0.45;
+                    noise *= 0.5;
+
+                    // Brand color palette: deep amber gold (#d6a85b) mixed with very dark
+                    vec3 colorA = vec3(0.106, 0.082, 0.039); // near-black amber
+                    vec3 colorB = vec3(0.839, 0.659, 0.357); // gold #d6a85b
+
+                    vec3 col = mix(colorA, colorB, clamp(noise * 0.5 + 0.38, 0.0, 1.0));
+
+                    // Radial vignette: bright centre, dark edges — keeps hero image visible
+                    float dist = length(uv - vec2(0.5, 0.42));
+                    float vignette = 1.0 - smoothstep(0.1, 0.85, dist);
+                    vignette = pow(vignette, 2.2);
+
+                    // Subtle pulsing glow at the top-centre (matching the hero gold glow)
+                    float topGlow = 1.0 - smoothstep(0.0, 0.6, length(uv - vec2(0.5, 0.0)));
+                    col += colorB * topGlow * 0.18;
+
+                    float alpha = vignette * 0.22; // very low opacity — background stays primary
+                    gl_FragColor = vec4(col, alpha);
+                }
+            `;
+
+            const uniforms = { time: { value: 0.0 } };
+
+            const material = new THREE.ShaderMaterial({
+                uniforms,
+                vertexShader,
+                fragmentShader,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending,
+            });
+
+            const geometry = new THREE.PlaneGeometry(2, 2, 48, 48);
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            // --- Resize handling ---
+            function resize() {
+                const w = canvas.parentElement.offsetWidth;
+                const h = canvas.parentElement.offsetHeight;
+                renderer.setSize(w, h, false);
+                canvas.style.width  = w + 'px';
+                canvas.style.height = h + 'px';
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // --- Animation loop ---
+            let rafId;
+            function animate(ts) {
+                uniforms.time.value = ts * 0.001; // seconds, slow
+                renderer.render(scene, camera);
+                rafId = requestAnimationFrame(animate);
+            }
+            rafId = requestAnimationFrame(animate);
+        })();
     </script>
 </body>
 </html>
