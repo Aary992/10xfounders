@@ -2213,17 +2213,17 @@ body::before {
         radial-gradient(
             var(--spotlight-size) var(--spotlight-size) at
             calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
-            rgba(214,168,91,0.11),
+            rgba(214,168,91,0.15),
             transparent
         ),
-        radial-gradient(ellipse 85% 55% at 50% 30%, rgba(214,168,91,0.09) 0%, transparent 70%);
-    border: 1px solid rgba(214,168,91,0.14);
-    box-shadow: 0 0 40px -15px rgba(214,168,91,0.18), inset 0 1px 0 rgba(214,168,91,0.08);
+        radial-gradient(ellipse 90% 60% at 50% 25%, rgba(214,168,91,0.18) 0%, transparent 65%);
+    border: 1px solid rgba(214,168,91,0.22);
+    box-shadow: 0 0 50px -10px rgba(214,168,91,0.3), inset 0 1px 0 rgba(214,168,91,0.15);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .glow-card:hover {
-    border-color: rgba(214,168,91,0.28);
-    box-shadow: 0 0 55px -10px rgba(214,168,91,0.28), inset 0 1px 0 rgba(214,168,91,0.12);
+    border-color: rgba(214,168,91,0.4);
+    box-shadow: 0 0 70px -8px rgba(214,168,91,0.45), inset 0 1px 0 rgba(214,168,91,0.2);
 }
 .glow-card::before,
 .glow-card::after {
