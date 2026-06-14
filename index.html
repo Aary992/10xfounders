@@ -580,22 +580,25 @@
 
                 const overlay = document.createElement('div');
                 overlay.id = 'pass-overlay';
+                overlay.className = 'doors-overlay';
                 overlay.innerHTML = `
-                    <div class="pass-overlay-inner">
-                        <div class="pass-overlay-bg"></div>
-                        <div class="pass-overlay-content">
-                            <p class="pass-overlay-eyebrow">Application Received</p>
-                            <div class="card-pass-wrap">
-                                <img src="assets/member-card.png" alt="10x founders member pass" class="card-pass-img">
-                                <div class="card-pass-cover"></div>
-                                <div class="card-pass-number">#${memberNum}</div>
-                            </div>
-                            <p class="pass-note">Screenshot this. If admitted, you'll receive a WhatsApp message referencing <strong>#${memberNum}</strong>. We review every Sunday.</p>
-                        </div>
+                    <div class="door door-left"></div>
+                    <div class="door door-right"></div>
+                    <div class="door-content">
+                        <div class="door-bloom"></div>
+                        <p class="door-serial">#${memberNum}</p>
+                        <p class="door-name">${escapeHtml(nameVal)}</p>
+                        <p class="door-tagline">Keep building.</p>
+                        <p class="door-note">We review every Sunday. You'll hear from us on WhatsApp.</p>
                     </div>
                 `;
                 document.body.appendChild(overlay);
-                requestAnimationFrame(() => overlay.classList.add('active'));
+
+                // Sequence: appear → pause → doors open → content fades in
+                requestAnimationFrame(() => {
+                    overlay.classList.add('active');
+                    setTimeout(() => overlay.classList.add('open'), 600);
+                });
             }, 3000);
         };
 
