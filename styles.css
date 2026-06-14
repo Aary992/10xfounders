@@ -47,9 +47,9 @@ img {
    ======================================== */
 
 .site-bg {
-    position: fixed;
-    inset: 0;
-    height: 100vh;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 140vh;
     z-index: -3;
     overflow: hidden;
     pointer-events: none;
@@ -60,15 +60,22 @@ img {
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    opacity: 0.45;
-    filter: saturate(0.86) contrast(1.08) brightness(0.72);
+    opacity: 0.5;
+    filter: saturate(0.86) contrast(1.08) brightness(0.75);
+    transform: translateY(calc(var(--scroll-y, 0) * 0.15px)) scale(1.02);
+    transform-origin: center top;
     will-change: transform;
 }
 
-@media (min-width: 901px) {
+@media (max-width: 900px) {
+    .site-bg {
+        position: fixed;
+        height: 100vh;
+        inset: 0;
+    }
     .site-bg img {
-        transform: translateY(calc(var(--scroll-y, 0) * 0.15px)) scale(1.02);
-        transform-origin: center top;
+        transform: none;
+        opacity: 0.55;
     }
 }
 
