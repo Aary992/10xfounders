@@ -2589,12 +2589,12 @@ body::before {
 
 .door-tagline {
     font-family: var(--serif);
-    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-size: clamp(1.3rem, 3vw, 2rem);
     font-style: normal;
     font-weight: 300;
-    color: rgba(245,239,230,0.45);
-    margin: 8px 0 0;
-    letter-spacing: 0.04em;
+    color: rgba(245,239,230,0.5);
+    margin: 16px 0 0;
+    letter-spacing: 0.05em;
     opacity: 0;
     transition: opacity 0.8s ease 3.7s;
 }
