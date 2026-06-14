@@ -441,6 +441,14 @@
 
         window.handleFormSubmit = async function() {
 
+            // Validate step 3 required fields
+            const whyField = form.querySelector('textarea[name="why"]');
+            if (!whyField || !whyField.value.trim()) {
+                if (whyField) whyField.style.borderColor = '#ff4444';
+                return;
+            }
+            whyField.style.borderColor = 'rgba(255,255,255,0.1)';
+
             // Extract values before modifying the form DOM
             const formData = new FormData(form);
             const nameVal = formData.get('name') || '';
