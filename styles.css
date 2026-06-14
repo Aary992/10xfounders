@@ -47,9 +47,9 @@ img {
    ======================================== */
 
 .site-bg {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 125vh;
+    position: fixed;
+    inset: 0;
+    height: 100vh;
     z-index: -3;
     overflow: hidden;
     pointer-events: none;
@@ -60,11 +60,16 @@ img {
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    opacity: 0.34;
-    filter: saturate(0.86) contrast(1.08) brightness(0.68);
-    transform: translateY(calc(var(--scroll-y, 0) * 0.15px)) scale(1.02);
-    transform-origin: center top;
+    opacity: 0.45;
+    filter: saturate(0.86) contrast(1.08) brightness(0.72);
     will-change: transform;
+}
+
+@media (min-width: 901px) {
+    .site-bg img {
+        transform: translateY(calc(var(--scroll-y, 0) * 0.15px)) scale(1.02);
+        transform-origin: center top;
+    }
 }
 
 #shader-canvas {
