@@ -533,18 +533,6 @@
                 localStorage.setItem(storageKey, newCount);
 
                 const memberNum = String(newCount).padStart(4, '0');
-                const hasReferral = referralVal.trim().length > 0;
-                const priorityLabel = hasReferral ? 'Priority Member' : 'Standard';
-                const priorityClass = hasReferral ? 'pass-priority priority-high' : 'pass-priority';
-                const issueDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-
-                // Build barcode
-                let bars = '';
-                for (let i = 0; i < 52; i++) {
-                    const w = Math.random() > 0.5 ? 3 : 1;
-                    const gap = Math.floor(Math.random() * 4) + 1;
-                    bars += `<span style="width:${w}px;margin-right:${gap}px"></span>`;
-                }
 
                 const overlay = document.createElement('div');
                 overlay.id = 'pass-overlay';
