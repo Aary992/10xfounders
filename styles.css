@@ -807,11 +807,16 @@ textarea::placeholder {
     color: rgba(245, 239, 230, 0.34);
 }
 
+input:hover,
+textarea:hover {
+    border-color: rgba(214,168,91,0.22);
+    box-shadow: 0 0 28px -8px rgba(214,168,91,0.18), inset 0 1px 0 rgba(214,168,91,0.06);
+}
 input:focus,
 textarea:focus {
-    border-color: rgba(240, 211, 154, 0.62);
-    background: rgba(0, 0, 0, 0.64);
-    box-shadow: 0 0 0 4px rgba(214, 168, 91, 0.09);
+    border-color: rgba(214,168,91,0.55);
+    background: rgba(0, 0, 0, 0.65);
+    box-shadow: 0 0 0 3px rgba(214,168,91,0.1), 0 0 35px -8px rgba(214,168,91,0.28), inset 0 1px 0 rgba(214,168,91,0.1);
 }
 
 .glow-field {
