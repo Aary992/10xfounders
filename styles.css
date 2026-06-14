@@ -129,15 +129,16 @@ img {
    ======================================== */
 
 .nav {
-    position: sticky;
+    position: absolute;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 20px clamp(18px, 5vw, 64px);
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.58));
-    backdrop-filter: blur(14px);
+    background: transparent;
 }
 
 .brand {
@@ -218,10 +219,10 @@ img {
    ======================================== */
 
 .hero {
-    min-height: calc(100svh - 76px);
+    min-height: 100svh;
     display: flex;
     align-items: center;
-    padding: 82px 0 88px;
+    padding: 160px 0 88px;
 }
 
 .hero-copy {
@@ -229,7 +230,8 @@ img {
 }
 
 .eyebrow,
-.section-kicker {
+.section-kicker,
+.flow-label {
     margin: 0 0 18px;
     color: var(--gold-soft);
     font-size: 0.74rem;
@@ -888,7 +890,7 @@ textarea:focus {
 
     .hero {
         min-height: auto;
-        padding: 74px 0 82px;
+        padding: 130px 0 82px;
     }
 
     .hero-stats {
@@ -983,6 +985,44 @@ textarea:focus {
 
     #terminal-input {
         font-size: 0.76rem !important;
+    }
+
+    /* Mobile/Tablet Spacing & Layout Optimization */
+    .values,
+    .manifesto,
+    .classified,
+    .flow-section,
+    .entry-section,
+    .membership-token {
+        padding: 64px 0;
+    }
+
+    .step-indicator {
+        font-size: 0.65rem;
+        letter-spacing: 0.05em;
+    }
+
+    .form-progress {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        gap: 8px;
+    }
+
+    .next-btn, .prev-btn {
+        padding: 10px 20px;
+        font-size: 0.7rem;
+    }
+
+    .entry-step {
+        gap: 16px;
+    }
+
+    .entry-connector {
+        min-height: 48px;
+    }
+
+    .entry-copy {
+        padding-bottom: 32px;
     }
 }
 
@@ -1600,4 +1640,193 @@ body::before {
     border-radius: 4px;
     margin-top: 14px;
     text-align: center;
+}
+
+/* ========================================
+   MULTI-STEP FORM
+   ======================================== */
+.form-progress {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.step-indicator {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+.step-indicator.active {
+    opacity: 1;
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(214, 168, 91, 0.4);
+}
+.form-step {
+    animation: fadeIn 0.4s ease forwards;
+}
+.form-actions {
+    margin-top: 32px;
+    display: flex;
+    justify-content: flex-end;
+}
+.form-actions.split {
+    justify-content: space-between;
+}
+.next-btn, .prev-btn {
+    background: transparent;
+    border: 1px solid rgba(214, 168, 91, 0.3);
+    color: var(--gold);
+    padding: 12px 24px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.next-btn:hover, .prev-btn:hover {
+    background: rgba(214, 168, 91, 0.1);
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(214, 168, 91, 0.2);
+}
+
+/* ========================================
+   PREMIUM SECTIONS (The Flow / How You Get In)
+   ======================================== */
+.flow-header,
+.entry-header {
+    margin-bottom: 32px;
+}
+
+.flow-section,
+.entry-section {
+    padding: 120px 0;
+}
+
+.flow-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 500;
+    margin: 0;
+    background: linear-gradient(180deg, #fff 0%, #efe5d7 48%, #a89f95 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.01em;
+}
+
+.flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+}
+.flow-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flow-item:hover {
+    border-color: rgba(214, 168, 91, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(214, 168, 91, 0.05);
+}
+.flow-num {
+    position: absolute;
+    top: -20px;
+    right: -10px;
+    font-family: var(--serif);
+    font-size: 8rem;
+    color: rgba(255,255,255,0.02);
+    font-weight: 300;
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.4s ease;
+}
+.flow-item:hover .flow-num {
+    color: rgba(214, 168, 91, 0.06);
+}
+.flow-item-body h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+}
+.flow-item-body p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+}
+
+/* Timeline */
+.entry-steps {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.entry-step {
+    display: flex;
+    gap: 32px;
+    opacity: 0.5;
+    transition: opacity 0.4s ease;
+}
+.entry-step:hover {
+    opacity: 1;
+}
+.entry-step-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.entry-num {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--gold);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(214, 168, 91, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    z-index: 2;
+}
+.entry-connector {
+    width: 1px;
+    flex-grow: 1;
+    background: linear-gradient(to bottom, rgba(214, 168, 91, 0.3), rgba(214, 168, 91, 0.05));
+    min-height: 60px;
+    margin: 8px 0;
+}
+.entry-step:last-child .entry-connector {
+    display: none;
+}
+.entry-copy {
+    padding-bottom: 48px;
+}
+.entry-copy h4 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+.entry-copy p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
 }

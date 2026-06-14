@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>10x founders | Mumbai's Private Founder Circle</title>
     <meta name="description" content="A private, curated ecosystem for Mumbai's most relentless young founders. Access is earned.">
+    <link rel="icon" type="image/png" href="assets/logo-lockup.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,15 +27,7 @@
             <img src="assets/horizontal-logo.png" alt="10x founders">
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
-            <div class="nav-live-pulse">
-                <span class="pulse-dot"></span>
-                <span class="pulse-label">Waitlist Open</span>
-            </div>
-            <button class="sound-toggle" id="sound-toggle" aria-label="Toggle ambient sound">
-                <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-                <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            </button>
-            <a href="#apply">Apply</a>
+            <a href="#apply">Apply Now</a>
         </nav>
     </header>
 
@@ -99,6 +92,9 @@
                     </div>
                 </div>
             </div>
+            <div class="values-actions reveal" style="text-align: center; margin-top: 48px;">
+                <a class="primary-btn" href="#apply">Claim Your Seat</a>
+            </div>
         </section>
 
         <!-- THE THESIS -->
@@ -109,14 +105,16 @@
                 <p class="manifesto-text">
                     Mumbai runs on relentless ambition, but lacks a sanctuary. A place where builders don't have to explain their drive, pitch their decks, or exchange meaningless business cards. 10x founders is an alignment of outliers. A private backchannel for those building the future.
                 </p>
+                <div class="manifesto-actions reveal" style="margin-top: 32px;">
+                    <a class="primary-btn" href="#apply">Apply for Membership</a>
+                </div>
             </div>
         </section>
 
         <!-- THE FLOW -->
         <section class="flow-section section-shell">
             <div class="flow-header reveal">
-                <p class="flow-label">The Flow</p>
-                <h2 class="flow-heading">You're not joining a club.<br>You're getting a room.</h2>
+                <h2 class="flow-heading">The Flow</h2>
             </div>
             <div class="flow-grid">
                 <div class="flow-item reveal">
@@ -147,6 +145,9 @@
                         <p>Wherever we are — a rooftop in Colaba, a villa in Alibaug, Marine Drive at 6am — the room is defined by who is in it. That never changes.</p>
                     </div>
                 </div>
+            </div>
+            <div class="flow-actions reveal" style="text-align: center; margin-top: 48px;">
+                <a class="primary-btn" href="#apply">Request Access</a>
             </div>
         </section>
 
@@ -232,45 +233,79 @@
                     <p class="section-kicker">Apply</p>
                     <p>Applications are reviewed manually. Having a valid member referral name or serialized access code significantly increases your chance of admission.</p>
                 </div>
-                <div class="form-grid">
-                    <label>
-                        <span>Full name</span>
-                        <input name="name" type="text" autocomplete="name" required placeholder="Your name">
-                    </label>
-                    <label>
-                        <span>Email</span>
-                        <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
-                    </label>
-                    <label>
-                        <span>Phone / WhatsApp</span>
-                        <input name="phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210">
-                    </label>
-                    <label>
-                        <span>Startup / company</span>
-                        <input name="startup" type="text" required placeholder="Company name">
-                    </label>
-                    <label>
-                        <span>Industry</span>
-                        <input name="industry" type="text" required placeholder="Fintech, D2C, AI, SaaS...">
-                    </label>
-                    <label>
-                        <span>LinkedIn / Instagram</span>
-                        <input name="social" type="url" required placeholder="https://linkedin.com/in/...">
-                    </label>
-                    <label>
-                        <span>Current stage</span>
-                        <input name="stage" type="text" placeholder="Idea, MVP, revenue, funded...">
-                    </label>
-                    <label class="glow-field">
-                        <span>Referral name or code</span>
-                        <input name="referral" type="text" placeholder="Increases acceptance rate (IFYKYK)">
-                    </label>
-                    <label class="wide">
-                        <span>Why should you be in the room?</span>
-                        <textarea name="why" required rows="5" placeholder="Be specific. What are you building, what have you done, and what do you bring to the ecosystem?"></textarea>
-                    </label>
+
+                <!-- STEP PROGRESS -->
+                <div class="form-progress">
+                    <span class="step-indicator active">1. Identity</span>
+                    <span class="step-indicator">2. Execution</span>
+                    <span class="step-indicator">3. Justification</span>
                 </div>
-                <button class="submit-btn" type="submit">Submit Application</button>
+
+                <!-- STEP 1: IDENTITY -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-grid">
+                        <label>
+                            <span>Full name</span>
+                            <input name="name" type="text" autocomplete="name" required placeholder="Your name">
+                        </label>
+                        <label>
+                            <span>Email</span>
+                            <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+                        </label>
+                        <label>
+                            <span>Phone / WhatsApp</span>
+                            <input name="phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210">
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="next-btn" onclick="nextStep(1)">Next Step →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: EXECUTION -->
+                <div class="form-step" id="step-2" style="display: none;">
+                    <div class="form-grid">
+                        <label>
+                            <span>Startup / company</span>
+                            <input name="startup" type="text" required placeholder="Company name">
+                        </label>
+                        <label>
+                            <span>Industry</span>
+                            <input name="industry" type="text" required placeholder="Fintech, D2C, AI, SaaS...">
+                        </label>
+                        <label>
+                            <span>Current stage</span>
+                            <input name="stage" type="text" placeholder="Idea, MVP, revenue, funded...">
+                        </label>
+                        <label>
+                            <span>LinkedIn / Instagram</span>
+                            <input name="social" type="url" required placeholder="https://linkedin.com/in/...">
+                        </label>
+                    </div>
+                    <div class="form-actions split">
+                        <button type="button" class="prev-btn" onclick="prevStep(2)">← Back</button>
+                        <button type="button" class="next-btn" onclick="nextStep(2)">Next Step →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: JUSTIFICATION -->
+                <div class="form-step" id="step-3" style="display: none;">
+                    <div class="form-grid">
+                        <label class="glow-field wide">
+                            <span>Referral name or code</span>
+                            <input name="referral" type="text" placeholder="Increases acceptance rate (IFYKYK)">
+                        </label>
+                        <label class="wide">
+                            <span>Why should you be in the room?</span>
+                            <textarea name="why" required rows="5" placeholder="Be specific. What are you building, what have you done, and what do you bring to the ecosystem?"></textarea>
+                        </label>
+                    </div>
+                    <div class="form-actions split">
+                        <button type="button" class="prev-btn" onclick="prevStep(3)">← Back</button>
+                        <button class="submit-btn" type="submit">Submit Application</button>
+                    </div>
+                </div>
+
                 <p id="form-status" class="form-status" role="status" aria-live="polite">Your application is confidential. We respond within 72 hours.</p>
             </form>
         </section>
@@ -688,185 +723,6 @@
             }, 3000);
         });
 
-        // --- Web Audio Synthesizer ---
-        let audioCtx = null;
-        let ambientHumOsc1 = null;
-        let ambientHumOsc2 = null;
-        let ambientGain = null;
-        let soundEnabled = false;
-
-        const soundToggle = document.getElementById('sound-toggle');
-        const iconOff = soundToggle.querySelector('.sound-icon-off');
-        const iconOn = soundToggle.querySelector('.sound-icon-on');
-
-        function initAudio() {
-            if (audioCtx) return;
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            
-            ambientGain = audioCtx.createGain();
-            ambientGain.gain.setValueAtTime(0, audioCtx.currentTime);
-            
-            const lowpass = audioCtx.createBiquadFilter();
-            lowpass.type = 'lowpass';
-            lowpass.frequency.setValueAtTime(80, audioCtx.currentTime);
-            
-            ambientHumOsc1 = audioCtx.createOscillator();
-            ambientHumOsc1.type = 'sine';
-            ambientHumOsc1.frequency.setValueAtTime(55, audioCtx.currentTime);
-            
-            ambientHumOsc2 = audioCtx.createOscillator();
-            ambientHumOsc2.type = 'sine';
-            ambientHumOsc2.frequency.setValueAtTime(110, audioCtx.currentTime);
-            const hum2Gain = audioCtx.createGain();
-            hum2Gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
-            
-            const lfo = audioCtx.createOscillator();
-            lfo.type = 'sine';
-            lfo.frequency.setValueAtTime(0.1, audioCtx.currentTime);
-            
-            const lfoGain = audioCtx.createGain();
-            lfoGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
-            
-            lfo.connect(lfoGain);
-            lfoGain.connect(ambientHumOsc1.frequency);
-            lfoGain.connect(ambientHumOsc2.frequency);
-            
-            ambientHumOsc1.connect(ambientGain);
-            ambientHumOsc2.connect(hum2Gain);
-            hum2Gain.connect(ambientGain);
-            ambientGain.connect(lowpass);
-            lowpass.connect(audioCtx.destination);
-            
-            ambientHumOsc1.start();
-            ambientHumOsc2.start();
-            lfo.start();
-        }
-
-        function setSoundState(enabled) {
-            soundEnabled = enabled;
-            if (enabled) {
-                iconOff.style.display = 'none';
-                iconOn.style.display = 'block';
-                
-                initAudio();
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-                ambientGain.gain.linearRampToValueAtTime(0.015, audioCtx.currentTime + 1.5);
-            } else {
-                iconOff.style.display = 'block';
-                iconOn.style.display = 'none';
-                
-                if (ambientGain) {
-                    ambientGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
-                    setTimeout(() => {
-                        if (!soundEnabled && audioCtx) {
-                            audioCtx.suspend();
-                        }
-                    }, 600);
-                }
-            }
-        }
-
-        soundToggle.addEventListener('click', () => {
-            setSoundState(!soundEnabled);
-        });
-
-        window.playKeystrokeSound = () => {
-            if (!soundEnabled || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.02);
-            gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.02);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.03);
-        };
-
-        window.playTerminalOpenSound = () => {
-            if (!soundEnabled || !audioCtx) return;
-            const now = audioCtx.currentTime;
-            for (let j = 0; j < 5; j++) {
-                const triggerTime = now + j * 0.05;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(800 + Math.random() * 600, triggerTime);
-                gain.gain.setValueAtTime(0.015, triggerTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, triggerTime + 0.03);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(triggerTime);
-                osc.stop(triggerTime + 0.04);
-            }
-        };
-
-        window.playTerminalCloseSound = () => {
-            if (!soundEnabled || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(250, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.15);
-            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.16);
-        };
-
-        window.playHoverClick = () => {
-            if (!soundEnabled || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1500, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.006, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.008);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.01);
-        };
-
-        window.playBypassSuccessSound = () => {
-            if (!soundEnabled || !audioCtx) return;
-            const now = audioCtx.currentTime;
-            const notes = [523.25, 659.25, 784.00, 1046.50];
-            notes.forEach((freq, idx) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                const startTime = now + idx * 0.08;
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, startTime);
-                gain.gain.setValueAtTime(0.03, startTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.2);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(startTime);
-                osc.stop(startTime + 0.25);
-            });
-        };
-
-        window.playErrorSound = () => {
-            if (!soundEnabled || !audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(130, audioCtx.currentTime);
-            osc.frequency.linearRampToValueAtTime(90, audioCtx.currentTime + 0.25);
-            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.26);
-        };
 
         // --- Hidden Access Terminal ---
         const terminalOverlay = document.getElementById('terminal-overlay');
@@ -1058,17 +914,22 @@
 
         let lastScrollY = window.scrollY;
         let scrollTicking = false;
+        const siteBgImg = document.querySelector('.site-bg img');
         window.addEventListener('scroll', () => {
             lastScrollY = window.scrollY;
             if (!scrollTicking) {
                 window.requestAnimationFrame(() => {
-                    document.documentElement.style.setProperty('--scroll-y', `${lastScrollY}`);
+                    if (siteBgImg) {
+                        siteBgImg.style.setProperty('--scroll-y', `${lastScrollY}`);
+                    }
                     scrollTicking = false;
                 });
                 scrollTicking = true;
             }
         });
-        document.documentElement.style.setProperty('--scroll-y', `${window.scrollY}`);
+        if (siteBgImg) {
+            siteBgImg.style.setProperty('--scroll-y', `${window.scrollY}`);
+        }
 
 
 
@@ -1086,6 +947,12 @@
         (function initShader() {
             const canvas = document.getElementById('shader-canvas');
             if (!canvas || typeof THREE === 'undefined') return;
+
+            // Disable WebGL shader on mobile and tablet screens to eliminate scrolling lag
+            if (window.innerWidth <= 900) {
+                canvas.style.display = 'none';
+                return;
+            }
 
             // --- Three.js scene setup ---
             const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
@@ -1179,6 +1046,73 @@
             }
             rafId = requestAnimationFrame(animate);
         })();
+
+        // --- Multi-Step Form Logic ---
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function updateStepIndicators() {
+            const indicators = document.querySelectorAll('.step-indicator');
+            indicators.forEach((ind, index) => {
+                if (index < currentStep) {
+                    ind.classList.add('active');
+                } else {
+                    ind.classList.remove('active');
+                }
+            });
+        }
+
+        function nextStep(step) {
+            // Basic validation for current step
+            const currentStepDiv = document.getElementById(`step-${step}`);
+            const inputs = currentStepDiv.querySelectorAll('input[required], textarea[required]');
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#ff4444';
+                } else {
+                    input.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+
+            if (!isValid) return; // Prevent advancing if invalid
+
+            document.getElementById(`step-${step}`).style.display = 'none';
+            document.getElementById(`step-${step + 1}`).style.display = 'block';
+            
+            // Re-trigger scroll reveal for the new step to fade in smoothly
+            document.getElementById(`step-${step + 1}`).classList.remove('revealed');
+            setTimeout(() => {
+                document.getElementById(`step-${step + 1}`).classList.add('revealed');
+            }, 10);
+
+            currentStep = step + 1;
+            updateStepIndicators();
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step-${step}`).style.display = 'none';
+            document.getElementById(`step-${step - 1}`).style.display = 'block';
+            currentStep = step - 1;
+            updateStepIndicators();
+        }
+
+        // Smooth scrolling for anchor links to prevent hard page jumps
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
     </script>
 </body>
 </html>
