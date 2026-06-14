@@ -549,14 +549,14 @@
                 }
             }
 
-            // Transition to loading/vetting state
+            // Transition to loading state
             form.innerHTML = `
                 <div class="waitlist-loading-container">
                     <div class="loader-spinner"></div>
                     <div class="loader-steps">
-                        <div class="loader-step active" id="loader-step-1">Vetting submission profile...</div>
+                        <div class="loader-step active" id="loader-step-1">Reviewing submission...</div>
                         <div class="loader-step" id="loader-step-2">Registering queue node...</div>
-                        <div class="loader-step" id="loader-step-3">Securing confidential payload...</div>
+                        <div class="loader-step" id="loader-step-3">Issuing member pass...</div>
                     </div>
                 </div>
             `;
@@ -574,7 +574,6 @@
                     .replace(/'/g, "&#039;");
             }
 
-            // Step 1 -> Step 2
             setTimeout(() => {
                 if (step1 && step2) {
                     step1.classList.remove('active');
@@ -583,7 +582,6 @@
                 }
             }, 1000);
 
-            // Step 2 -> Step 3
             setTimeout(() => {
                 if (step2 && step3) {
                     step2.classList.remove('active');
@@ -592,45 +590,78 @@
                 }
             }, 2000);
 
-            // Step 3 -> Show Waitlist Ticket
+            // Show Member Pass
             setTimeout(() => {
-                const randomSerial = Math.floor(1000 + Math.random() * 9000);
-                const ticketSerial = `#TXF-MUM-${randomSerial}`;
+                const BASE_COUNT = 847;
+                const storageKey = 'tenx_reg_count';
+                const current = parseInt(localStorage.getItem(storageKey) || BASE_COUNT, 10);
+                const newCount = current + 1;
+                localStorage.setItem(storageKey, newCount);
+
+                const memberNum = String(newCount).padStart(4, '0');
                 const hasReferral = referralVal.trim().length > 0;
-                const priorityLevel = hasReferral ? 'High Priority' : 'Standard';
-                const priorityClass = hasReferral ? 'detail-val priority-high' : 'detail-val';
+                const priorityLabel = hasReferral ? 'Priority' : 'Standard';
+                const priorityClass = hasReferral ? 'pass-priority priority-high' : 'pass-priority';
+                const issueDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
                 form.innerHTML = `
-                    <div class="waitlist-ticket-container">
-                        <div class="ticket-header">
-                            <span class="ticket-badge">Confidential Waitlist Pass</span>
-                            <span class="ticket-serial">${ticketSerial}</span>
-                        </div>
-                        <div class="ticket-body">
-                            <h3 class="ticket-status-title">Status: <span class="status-badge-val">Pending Vibe Check</span></h3>
-                            
-                            <div class="ticket-details-grid">
-                                <div class="ticket-detail">
-                                    <span class="detail-label">Holder</span>
-                                    <span class="detail-val" title="${escapeHtml(nameVal)}">${escapeHtml(nameVal)}</span>
+                    <div class="member-pass-wrap">
+                        <div class="member-pass">
+                            <div class="pass-shine"></div>
+                            <div class="pass-top">
+                                <div class="pass-logo-area">
+                                    <img src="assets/horizontal-logo.png" alt="10x founders" class="pass-logo">
+                                    <span class="pass-city">Mumbai, India</span>
                                 </div>
-                                <div class="ticket-detail">
-                                    <span class="detail-label">Company</span>
-                                    <span class="detail-val" title="${escapeHtml(companyVal)}">${escapeHtml(companyVal)}</span>
+                                <div class="pass-member-num">#${memberNum}</div>
+                            </div>
+                            <div class="pass-divider"></div>
+                            <div class="pass-middle">
+                                <div class="pass-field">
+                                    <span class="pass-label">Member</span>
+                                    <span class="pass-val">${escapeHtml(nameVal)}</span>
                                 </div>
-                                <div class="ticket-detail">
-                                    <span class="detail-label">Priority</span>
-                                    <span class="${priorityClass}">${priorityLevel}</span>
+                                <div class="pass-field">
+                                    <span class="pass-label">Venture</span>
+                                    <span class="pass-val">${escapeHtml(companyVal)}</span>
+                                </div>
+                                <div class="pass-field">
+                                    <span class="pass-label">Status</span>
+                                    <span class="pass-val">Pending Review</span>
+                                </div>
+                                <div class="pass-field">
+                                    <span class="pass-label">Access</span>
+                                    <span class="${priorityClass}">${priorityLabel}</span>
                                 </div>
                             </div>
-
-                            <div class="ticket-message">
-                                <p>Your spot in the private queue is secured. We manually audit applications every Sunday. If there is alignment, you will receive a secure WhatsApp invitation with your digital pass credentials.</p>
-                                <p class="ticket-warning">Multiple submissions will result in immediate blacklist.</p>
+                            <div class="pass-divider"></div>
+                            <div class="pass-bottom">
+                                <div class="pass-barcode">
+                                    <div class="barcode-lines"></div>
+                                    <span class="barcode-text">TXF MUM ${memberNum} · ${issueDate}</span>
+                                </div>
+                                <div class="pass-cohort">
+                                    <span class="pass-label">Cohort</span>
+                                    <span class="pass-val">01 · 2026</span>
+                                </div>
                             </div>
                         </div>
+                        <p class="pass-note">Your pass is issued. We audit every Sunday. You will receive a WhatsApp invitation if admitted.</p>
+                        <p class="pass-warning">Multiple submissions result in immediate removal.</p>
                     </div>
                 `;
+
+                // Animate barcode lines
+                const barcodeEl = form.querySelector('.barcode-lines');
+                if (barcodeEl) {
+                    let bars = '';
+                    for (let i = 0; i < 48; i++) {
+                        const w = Math.random() > 0.5 ? 2 : 1;
+                        const gap = Math.floor(Math.random() * 4) + 1;
+                        bars += `<span style="width:${w}px;margin-right:${gap}px"></span>`;
+                    }
+                    barcodeEl.innerHTML = bars;
+                }
             }, 3000);
         });
 
