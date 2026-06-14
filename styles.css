@@ -156,7 +156,7 @@ img {
     width: 100%;
     transform: scale(1.18);
     transform-origin: left center;
-    filter: brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.1);
+    opacity: 0.92;
 }
 
 .nav-links {
