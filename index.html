@@ -434,26 +434,6 @@
             decryptText(heroH1, 300);
         }
 
-        // --- Animated Counter ---
-        document.querySelectorAll('.stat-num[data-target]').forEach(counter => {
-            const target = +counter.dataset.target;
-            const duration = 2000;
-            const start = performance.now();
-            const update = (now) => {
-                const progress = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                counter.textContent = Math.floor(eased * target).toLocaleString();
-                if (progress < 1) requestAnimationFrame(update);
-                else counter.textContent = target.toLocaleString() + '+';
-            };
-            const counterObserver = new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting) {
-                    requestAnimationFrame(update);
-                    counterObserver.unobserve(entry.target);
-                }
-            }, { threshold: 0.5 });
-            counterObserver.observe(counter);
-        });
 
         // --- Form Submission ---
         const form = document.getElementById('waitlist-form');
