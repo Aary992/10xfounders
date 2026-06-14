@@ -2190,19 +2190,27 @@ body::before {
     --base: 40;
     --spread: 60;
     --hue: calc(var(--base) + (var(--xp, 0.5) * var(--spread)));
-    --spotlight-size: 280px;
+    --spotlight-size: 300px;
     --border-size: 1px;
 }
 .glow-card {
     position: relative;
-    background-image: radial-gradient(
-        var(--spotlight-size) var(--spotlight-size) at
-        calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
-        hsl(var(--hue) 60% 55% / 0.07),
-        transparent
-    );
-    border: 1px solid rgba(255,255,255,0.06);
-    transition: border-color 0.3s ease;
+    /* Ambient always-on gold glow + cursor spotlight layered on top */
+    background-image:
+        radial-gradient(
+            var(--spotlight-size) var(--spotlight-size) at
+            calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
+            rgba(214,168,91,0.11),
+            transparent
+        ),
+        radial-gradient(ellipse 85% 55% at 50% 30%, rgba(214,168,91,0.09) 0%, transparent 70%);
+    border: 1px solid rgba(214,168,91,0.14);
+    box-shadow: 0 0 40px -15px rgba(214,168,91,0.18), inset 0 1px 0 rgba(214,168,91,0.08);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glow-card:hover {
+    border-color: rgba(214,168,91,0.28);
+    box-shadow: 0 0 55px -10px rgba(214,168,91,0.28), inset 0 1px 0 rgba(214,168,91,0.12);
 }
 .glow-card::before,
 .glow-card::after {
@@ -2224,15 +2232,15 @@ body::before {
     background-image: radial-gradient(
         calc(var(--spotlight-size) * 0.7) calc(var(--spotlight-size) * 0.7) at
         calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
-        hsl(var(--hue) 80% 60% / 0.9), transparent 100%
+        rgba(214,168,91,0.85), transparent 100%
     );
-    filter: brightness(1.8);
+    filter: brightness(1.6);
 }
 .glow-card::after {
     background-image: radial-gradient(
         calc(var(--spotlight-size) * 0.45) calc(var(--spotlight-size) * 0.45) at
         calc(var(--x, 9999) * 1px) calc(var(--y, 9999) * 1px),
-        hsl(0 0% 100% / 0.7), transparent 100%
+        rgba(255,235,180,0.65), transparent 100%
     );
 }
 .glow-inner {
