@@ -1905,10 +1905,12 @@ body::before {
     gap: 4px;
 }
 
-.pass-logo {
-    height: 22px;
-    width: auto;
-    filter: brightness(1.1);
+.pass-brand {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
 }
 
 .pass-city {
